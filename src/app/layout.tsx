@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
 import OrganizationJsonLd from "@/components/seo/organization-jsonld";
@@ -79,6 +80,9 @@ export default function RootLayout({
         </main>
         <Footer />
       </body>
+      {process.env.NEXT_PUBLIC_GA_ID && (
+        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+      )}
     </html>
   );
 }
