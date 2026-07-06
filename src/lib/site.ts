@@ -20,6 +20,11 @@ export const BUSINESS = {
   hoursOnCall: "On-Call 24/7 for emergencies",
 };
 
+export const SOCIAL_LINKS = {
+  linkedin: "https://www.linkedin.com/company/crossguard-cyber/",
+  facebook: "https://www.facebook.com/profile.php?id=61587348163747",
+};
+
 export const NAV_LINKS = [
   { href: "/services", label: "Services" },
   { href: "/about", label: "About" },

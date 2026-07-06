@@ -1,4 +1,4 @@
-import { SITE_NAME, SITE_URL, BUSINESS } from "@/lib/site";
+import { SITE_NAME, SITE_URL, BUSINESS, SOCIAL_LINKS } from "@/lib/site";
 
 export default function OrganizationJsonLd() {
   const data = {
@@ -39,7 +39,7 @@ export default function OrganizationJsonLd() {
         closes: "17:00",
       },
     ],
-    sameAs: [],
+    sameAs: [SOCIAL_LINKS.linkedin, SOCIAL_LINKS.facebook],
   };
 
   return (

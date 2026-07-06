@@ -7,6 +7,7 @@ import {
   SITE_NAME,
   SITE_TAGLINE,
   BUSINESS,
+  SOCIAL_LINKS,
   FOOTER_SERVICE_LINKS,
   FOOTER_COMPANY_LINKS,
 } from "@/lib/site";
@@ -27,14 +28,18 @@ export default function Footer() {
             </p>
             <div className="mt-5 flex gap-3">
               <a
-                href="#"
+                href={SOCIAL_LINKS.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label={`${SITE_NAME} on LinkedIn`}
                 className="flex h-9 w-9 items-center justify-center rounded-md border border-border-strong text-muted-foreground transition-colors hover:border-primary hover:text-primary"
               >
                 <LinkedInIcon className="h-4 w-4" />
               </a>
               <a
-                href="#"
+                href={SOCIAL_LINKS.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label={`${SITE_NAME} on Facebook`}
                 className="flex h-9 w-9 items-center justify-center rounded-md border border-border-strong text-muted-foreground transition-colors hover:border-primary hover:text-primary"
               >
