@@ -7,6 +7,7 @@ import { ICON_MAP } from "@/components/ui/icon-map";
 import CTASection from "@/components/sections/cta-section";
 import PricingTiers from "@/components/sections/pricing-tiers";
 import Reveal from "@/components/ui/reveal";
+import PricingJsonLd from "@/components/seo/pricing-jsonld";
 import { SERVICES } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -20,6 +21,8 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
+      <PricingJsonLd />
+
       <section className="bg-grid bg-glow border-b border-border py-20 sm:py-24">
         <Container>
           <div className="mx-auto max-w-3xl text-center">
@@ -64,6 +67,12 @@ export default function ServicesPage() {
                 {service.name}
               </a>
             ))}
+            <a
+              href="#pricing"
+              className="rounded-full border border-primary/40 bg-primary/10 px-4 py-2 text-sm font-semibold text-primary transition-colors hover:border-primary hover:bg-primary/15"
+            >
+              Plans & Pricing
+            </a>
           </nav>
         </Container>
       </section>
@@ -119,7 +128,10 @@ export default function ServicesPage() {
         );
       })}
 
-      <section className="py-20 sm:py-28">
+      <section
+        id="pricing"
+        className="scroll-mt-24 border-t border-border bg-background-alt py-20 sm:py-28"
+      >
         <Container>
           <SectionHeading
             eyebrow="Plans & Pricing"
@@ -127,7 +139,7 @@ export default function ServicesPage() {
             description="Guard, Fortify, and Command scale with your business — pick the plan that fits, and every tier includes managed EDR with 24/7 SOC monitoring."
           />
           <div className="mt-14">
-            <PricingTiers />
+            <PricingTiers showComparisonTable />
           </div>
         </Container>
       </section>

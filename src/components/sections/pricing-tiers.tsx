@@ -5,15 +5,22 @@ import PricingComparisonTable from "@/components/sections/pricing-comparison-tab
 import { TIERS } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-export default function PricingTiers({ showVoipBanner = true }: { showVoipBanner?: boolean }) {
+export default function PricingTiers({
+  showVoipBanner = true,
+  showComparisonTable = false,
+}: {
+  showVoipBanner?: boolean;
+  showComparisonTable?: boolean;
+}) {
   return (
     <div>
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:items-start">
         {TIERS.map((tier, index) => (
           <Reveal key={tier.name} delay={index * 90} className="h-full">
             <div
+              id={tier.name.toLowerCase()}
               className={cn(
-                "relative flex h-full flex-col rounded-2xl border bg-card p-8 transition-all duration-200 hover:scale-[1.02] hover:shadow-[0_20px_50px_-20px_rgba(34,211,238,0.3)]",
+                "relative flex h-full scroll-mt-24 flex-col rounded-2xl border bg-card p-8 transition-all duration-200 hover:scale-[1.02] hover:shadow-[0_20px_50px_-20px_rgba(34,211,238,0.3)]",
                 tier.featured
                   ? "border-primary shadow-[0_0_0_1px_var(--color-primary),0_20px_60px_-20px_rgba(34,211,238,0.35)] lg:-translate-y-3"
                   : "border-border-strong hover:border-primary"
@@ -60,7 +67,7 @@ export default function PricingTiers({ showVoipBanner = true }: { showVoipBanner
         ))}
       </div>
 
-      <PricingComparisonTable />
+      {showComparisonTable && <PricingComparisonTable />}
 
       {showVoipBanner && (
         <div className="mt-10 flex flex-col items-start justify-between gap-6 rounded-2xl border border-border-strong bg-card p-6 sm:flex-row sm:items-center sm:p-8">
