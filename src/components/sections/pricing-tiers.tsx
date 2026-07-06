@@ -83,7 +83,7 @@ export default function PricingTiers({
               </p>
             </div>
           </div>
-          <Button href="/services#voip" variant="primary" size="md" className="w-full sm:w-auto">
+          <Button href="/contact" variant="primary" size="md" className="w-full sm:w-auto">
             Ask About VoIP
           </Button>
         </div>
