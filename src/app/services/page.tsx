@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { ClipboardCheck, PhoneCall } from "lucide-react";
+import { ClipboardCheck, PhoneCall, CalendarCheck2 } from "lucide-react";
 import Container from "@/components/ui/container";
 import Button from "@/components/ui/button";
 import SectionHeading from "@/components/ui/section-heading";
-import CTASection from "@/components/sections/cta-section";
 import PricingTiers from "@/components/sections/pricing-tiers";
-import ServicesConsole from "@/components/sections/services-console";
+import ServicesZigzag from "@/components/sections/services-zigzag";
+import OnboardingTimeline from "@/components/sections/onboarding-timeline";
 import PricingJsonLd from "@/components/seo/pricing-jsonld";
 import { SERVICES } from "@/lib/content";
 
@@ -55,7 +55,7 @@ export default function ServicesPage() {
             </div>
           </div>
 
-          <nav aria-label="Jump to service" className="mt-12 flex flex-wrap justify-center gap-3 lg:hidden">
+          <nav aria-label="Jump to service" className="mt-12 flex flex-wrap justify-center gap-3">
             {SERVICES.map((service) => (
               <a
                 key={service.slug}
@@ -75,15 +75,15 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <section className="border-b border-border py-20 sm:py-24">
+      <section className="border-b border-border py-20 sm:py-28">
         <Container>
           <SectionHeading
-            eyebrow="What we monitor"
+            eyebrow="What we do"
             title="One team, six systems working together"
             description="Every service below is handled by the same team, watching the same environment — not a pile of disconnected vendors you have to coordinate yourself."
           />
-          <div className="mt-14">
-            <ServicesConsole />
+          <div className="mt-16">
+            <ServicesZigzag />
           </div>
         </Container>
       </section>
@@ -104,12 +104,36 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <div className="pb-20 sm:pb-28">
-        <CTASection
-          title="Still not sure which services you need?"
-          description="Get a free IT assessment and we'll tell you exactly where the gaps are — no sales pressure, just a clear picture."
-        />
-      </div>
+      <section className="py-20 sm:py-28">
+        <Container>
+          <SectionHeading
+            eyebrow="Onboarding"
+            title="From first call to full coverage in 20 days"
+            description="Signing up doesn't mean disappearing into a queue. Here's exactly what happens, and when, from the moment you say yes."
+          />
+          <div className="mt-16">
+            <OnboardingTimeline />
+          </div>
+
+          <div className="mx-auto mt-16 flex max-w-2xl flex-col items-center gap-5 rounded-2xl border border-border-strong bg-card p-8 text-center sm:p-10">
+            <p className="text-lg font-semibold text-foreground">
+              Ready to get started?
+            </p>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Schedule your onboarding call and we&apos;ll walk you through what Day 1 looks
+              like for your business.
+            </p>
+            <Button
+              href="/contact"
+              variant="primary"
+              size="lg"
+              icon={<CalendarCheck2 className="h-5 w-5" aria-hidden="true" />}
+            >
+              Schedule Your Onboarding Call
+            </Button>
+          </div>
+        </Container>
+      </section>
     </>
   );
 }

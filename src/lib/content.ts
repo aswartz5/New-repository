@@ -232,6 +232,45 @@ export const SERVICES: Service[] = [
   },
 ];
 
+export type OnboardingStep = {
+  dayRange: string;
+  title: string;
+  description: string;
+};
+
+export const ONBOARDING_STEPS: OnboardingStep[] = [
+  {
+    dayRange: "Day 1",
+    title: "Intro",
+    description:
+      "We start with a quick call to learn your goals, your environment, and how your business actually runs day to day.",
+  },
+  {
+    dayRange: "Days 2–5",
+    title: "Discovery",
+    description:
+      "We dig into your systems and run a full IT risk assessment, so we know exactly what's working and what isn't before we recommend anything.",
+  },
+  {
+    dayRange: "Days 6–8",
+    title: "Paperwork",
+    description:
+      "Based on what we find, we build a proposal and service plan tailored to your business. Once you give the go-ahead, we handle the paperwork and get you set up in our systems — without adding to your plate.",
+  },
+  {
+    dayRange: "Days 8–20",
+    title: "Implement",
+    description:
+      "This is where we get hands-on. Our team secures and configures everything — computers, phones, and everything in between — at a deliberate pace, not a rushed one. We make time for your key people directly, so nothing slips through during the handoff.",
+  },
+  {
+    dayRange: "Day 20+",
+    title: "Results",
+    description:
+      "Onboarding's behind you, and a frustration-free IT experience is ahead. From here, we're not just a vendor — we're watching your tech roadmap and handling whatever comes next, together.",
+  },
+];
+
 export const CORE_VALUES = [
   {
     title: "Integrity",
