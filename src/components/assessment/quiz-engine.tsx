@@ -27,7 +27,9 @@ export default function QuizEngine() {
 
   const currentQuestion = QUESTIONS[index];
   const result =
-    phase === "teaser" || phase === "capture" || phase === "report" ? scoreQuiz(answers) : null;
+    phase === "teaser" || phase === "capture" || phase === "report"
+      ? scoreQuiz(answers, contact?.employeeCount)
+      : null;
 
   function handleAnswer(option: AnswerOption) {
     const nextAnswers = { ...answers, [currentQuestion.id]: option };
@@ -47,7 +49,7 @@ export default function QuizEngine() {
     setContact(info);
     setSubmitting(true);
 
-    const finalResult = scoreQuiz(answers);
+    const finalResult = scoreQuiz(answers, info.employeeCount);
     const payload = {
       submittedAt: new Date().toISOString(),
       contact: info,

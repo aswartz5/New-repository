@@ -48,6 +48,15 @@ export const QUESTIONS: Question[] = [
     options: ["yes", "no", "partial", "not_sure"],
   },
   {
+    id: "least_privilege",
+    category: "Identity & Access",
+    text: "Do employees only have access to the systems and data they actually need for their role (least privilege)?",
+    whyItMatters:
+      "Broad, unnecessary access means one compromised account can expose far more of your business than it should — least privilege limits how far any single breach can spread.",
+    weight: 6,
+    options: ["yes", "no", "partial", "not_sure"],
+  },
+  {
     id: "edr",
     category: "Endpoint & Threat Protection",
     text: "Do you have 24/7 monitored threat detection on your computers, beyond basic antivirus?",
@@ -64,6 +73,15 @@ export const QUESTIONS: Question[] = [
       "Most breaches exploit known vulnerabilities that a patch already exists for. Delayed patching is one of the most common ways attackers get in.",
     weight: 7,
     options: ["yes", "no", "partial", "not_sure"],
+  },
+  {
+    id: "device_encryption",
+    category: "Endpoint & Threat Protection",
+    text: "Are company laptops and mobile devices encrypted, so data is protected if a device is lost or stolen?",
+    whyItMatters:
+      "An unencrypted lost laptop can expose everything on it to whoever finds it. Encryption makes that data unreadable without the right credentials.",
+    weight: 6,
+    options: ["yes", "no", "not_sure"],
   },
   {
     id: "backups",
@@ -84,6 +102,15 @@ export const QUESTIONS: Question[] = [
     options: ["yes", "no", "not_sure"],
   },
   {
+    id: "dr_plan",
+    category: "Backup & Recovery",
+    text: "Do you have a documented disaster recovery plan beyond backups — covering things like alternate work arrangements and who does what during an outage?",
+    whyItMatters:
+      "Backups get your data back. A disaster recovery plan gets your business back — without one, even a successful restore can mean days of confusion about how to actually resume operating.",
+    weight: 5,
+    options: ["yes", "no", "partial", "not_sure"],
+  },
+  {
     id: "training",
     category: "Email & Phishing Defense",
     text: "Have you or your employees completed security awareness or phishing training in the past 12 months?",
@@ -99,6 +126,15 @@ export const QUESTIONS: Question[] = [
     whyItMatters:
       "Most attacks still start with a malicious email. Advanced filtering catches what basic spam filters miss.",
     weight: 8,
+    options: ["yes", "no", "not_sure"],
+  },
+  {
+    id: "phishing_reporting",
+    category: "Email & Phishing Defense",
+    text: "Do employees have an easy way to report suspicious emails (like a \"Report Phishing\" button)?",
+    whyItMatters:
+      "Fast reporting turns your employees into an early warning system — the sooner a suspicious email is flagged, the sooner it can be blocked business-wide.",
+    weight: 5,
     options: ["yes", "no", "not_sure"],
   },
   {
@@ -139,6 +175,15 @@ export const QUESTIONS: Question[] = [
     options: ["yes", "no", "partial", "not_sure"],
   },
   {
+    id: "cyber_insurance",
+    category: "Incident History & Preparedness",
+    text: "Does your business carry a cyber liability insurance policy?",
+    whyItMatters:
+      "Cyber insurance can be the difference between a manageable incident and a business-ending one — and most carriers now require specific security controls to even qualify.",
+    weight: 5,
+    options: ["yes", "no", "not_sure"],
+  },
+  {
     id: "vendor_visibility",
     category: "Network & Vendor Risk",
     text: "Do you know exactly which outside vendors have access to your business systems or data?",
@@ -155,6 +200,15 @@ export const QUESTIONS: Question[] = [
       "An unsegmented network means anyone on your guest Wi-Fi is one step away from your business-critical systems.",
     weight: 4,
     options: ["yes", "no", "not_sure"],
+  },
+  {
+    id: "remote_access",
+    category: "Network & Vendor Risk",
+    text: "Do remote employees connect through a secure VPN or Zero Trust access solution, rather than exposing internal systems directly to the internet?",
+    whyItMatters:
+      "Directly exposed internal systems are one of the most common ways attackers find their way in — secure remote access closes that door.",
+    weight: 7,
+    options: ["yes", "no", "not_sure", "not_applicable"],
   },
 ];
 
@@ -187,15 +241,15 @@ export const RISK_BAND_INFO: Record<RiskBand, { description: string; colorVar: s
 export const TIER_INFO: Record<RecommendedTier, { blurb: string }> = {
   Guard: {
     blurb:
-      "Guard covers the foundational monitoring and security every business needs — a great fit to lock in what's already working.",
+      "Guard is a low-touch fit for a small office that's already doing the basics right — foundational monitoring and security to lock in what's working.",
   },
   Fortify: {
     blurb:
-      "Fortify adds security hardening, policy enforcement, and closer monitoring — built for the gaps your answers just showed.",
+      "Fortify adds security hardening, policy enforcement, and closer monitoring — the right level of coverage for most growing businesses.",
   },
   Command: {
     blurb:
-      "Command brings full compliance alignment, vCISO guidance, and priority response — built for the level of risk you're carrying right now.",
+      "Command brings full compliance alignment, vCISO guidance, and priority response — built for businesses carrying serious risk across the board right now.",
   },
 };
 
@@ -261,7 +315,9 @@ export type QuizResult = {
   questionResults: QuestionResult[];
 };
 
-export function scoreQuiz(answers: Answers): QuizResult {
+const SMALL_OFFICE_SIZES: EmployeeCount[] = ["1-9", "10-49"];
+
+export function scoreQuiz(answers: Answers, employeeCount?: string): QuizResult {
   const questionResults: QuestionResult[] = QUESTIONS.map((question) => {
     const answer = answers[question.id];
     const isApplicable = answer !== "not_applicable";
@@ -290,16 +346,25 @@ export function scoreQuiz(answers: Answers): QuizResult {
   });
 
   let riskBand: RiskBand;
-  let recommendedTier: RecommendedTier;
   if (overallScorePercent >= 80) {
     riskBand = "Strong Foundation";
-    recommendedTier = "Guard";
-  } else if (overallScorePercent >= 55) {
+  } else if (overallScorePercent >= 30) {
     riskBand = "Moderate Risk";
-    recommendedTier = "Fortify";
   } else {
     riskBand = "High Risk";
+  }
+
+  // Fortify is the default recommendation for most businesses. Command is reserved
+  // for businesses carrying serious risk across nearly every category, and Guard is
+  // reserved for small, low-touch offices that are already doing almost everything right.
+  const isSmallOffice = SMALL_OFFICE_SIZES.includes(employeeCount as EmployeeCount);
+  let recommendedTier: RecommendedTier;
+  if (overallScorePercent < 30) {
     recommendedTier = "Command";
+  } else if (overallScorePercent >= 88 && isSmallOffice) {
+    recommendedTier = "Guard";
+  } else {
+    recommendedTier = "Fortify";
   }
 
   return { overallScorePercent, riskBand, recommendedTier, categoryScores, questionResults };
