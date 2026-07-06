@@ -9,6 +9,7 @@ import CTASection from "@/components/sections/cta-section";
 import ArticleContent from "@/components/sections/article-content";
 import ReadingProgress from "@/components/sections/reading-progress";
 import TableOfContents from "@/components/sections/table-of-contents";
+import SummarizeWithAI from "@/components/sections/summarize-with-ai";
 import ShareButtons from "@/components/sections/share-buttons";
 import RelatedArticles from "@/components/sections/related-articles";
 import SectionHeading from "@/components/ui/section-heading";
@@ -153,6 +154,7 @@ export default async function ArticlePage({ params }: Props) {
 
             <aside className="hidden lg:block">
               <div className="sticky top-28 space-y-6">
+                <SummarizeWithAI url={articleUrl} />
                 <TableOfContents headings={headings} />
                 <div className="rounded-2xl border border-border-strong bg-card p-5">
                   <p className="text-sm font-semibold text-foreground">
