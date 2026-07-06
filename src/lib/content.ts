@@ -166,14 +166,28 @@ export const SERVICES: Service[] = [
   },
 ];
 
-// TODO: this is a drafted quote in the founders' voice — review and edit so it
-// actually sounds like Alec and Spencer before publishing.
-export const FOUNDER_QUOTE = {
-  quote:
-    "We started Crossguard Cyber because we kept watching small businesses get treated as an afterthought — slow help desks, security bolted on only after something already went wrong. We built this company to flip that: security-first from day one, straight answers instead of jargon, and the kind of response time you'd expect from a much bigger team.",
-  name: "Alec Swartz & Spencer Heath",
-  role: "Founding Partners, Crossguard Cyber",
-};
+export const CORE_VALUES = [
+  {
+    title: "Integrity",
+    description:
+      "We operate with transparency, accountability, and honesty in every recommendation, action, and decision we make on your behalf.",
+  },
+  {
+    title: "Sustainability",
+    description:
+      "We build solutions designed for long-term stability, scalability, and measurable value, not short-term fixes.",
+  },
+  {
+    title: "Customer-Centric",
+    description:
+      "Every strategy, solution, and recommendation is aligned with your business goals, ensuring technology serves your success, not the other way around.",
+  },
+  {
+    title: "Wisdom-Driven",
+    description:
+      "We make thoughtful, strategic decisions grounded in experience and sound judgment to protect your business and guide sustainable growth.",
+  },
+];
 
 export const STATS = [
   { value: "24/7", label: "Monitoring & SOC coverage" },

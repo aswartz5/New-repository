@@ -8,7 +8,7 @@ import Reveal from "@/components/ui/reveal";
 import CTASection from "@/components/sections/cta-section";
 import PricingTiers from "@/components/sections/pricing-tiers";
 import StatsBar from "@/components/sections/stats-bar";
-import FounderQuote from "@/components/sections/founder-quote";
+import CoreValuesTimeline from "@/components/sections/core-values-timeline";
 import ServiceCard from "@/components/sections/service-card";
 import Differentiators from "@/components/sections/differentiators";
 import FAQAccordion from "@/components/sections/faq-accordion";
@@ -169,12 +169,15 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* Founder quote */}
+      {/* Core values */}
       <section className="border-t border-border py-20 sm:py-28">
         <Container>
-          <SectionHeading eyebrow="From our founders" title="Why Crossguard Cyber exists" />
+          <SectionHeading
+            eyebrow="Our values"
+            title="What Partnering with Crossguard Means"
+          />
           <div className="mt-14">
-            <FounderQuote />
+            <CoreValuesTimeline />
           </div>
         </Container>
       </section>
