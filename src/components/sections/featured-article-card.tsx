@@ -39,7 +39,7 @@ export default function FeaturedArticleCard({ article }: { article: Article }) {
           <div className="flex items-center gap-2.5">
             <Image
               src="/images/logo/shield-icon-square.png"
-              alt=""
+              alt="Crossguard Cyber"
               width={32}
               height={32}
               className="h-8 w-8 shrink-0 rounded-full border border-border-strong bg-background object-contain p-1"

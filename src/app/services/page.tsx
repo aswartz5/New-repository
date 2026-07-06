@@ -7,7 +7,8 @@ import PricingTiers from "@/components/sections/pricing-tiers";
 import ServicesZigzag from "@/components/sections/services-zigzag";
 import OnboardingTimeline from "@/components/sections/onboarding-timeline";
 import PricingJsonLd from "@/components/seo/pricing-jsonld";
-import { SERVICES } from "@/lib/content";
+import HowToJsonLd from "@/components/seo/howto-jsonld";
+import { SERVICES, ONBOARDING_STEPS } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Managed IT & Cybersecurity Services",
@@ -20,6 +21,11 @@ export default function ServicesPage() {
   return (
     <>
       <PricingJsonLd />
+      <HowToJsonLd
+        name="Crossguard Cyber onboarding process"
+        description="From first call to full coverage in 20 days — what happens, and when, once you sign up for managed IT and cybersecurity services."
+        steps={ONBOARDING_STEPS}
+      />
 
       <section className="bg-grid bg-glow border-b border-border py-20 sm:py-24">
         <Container>

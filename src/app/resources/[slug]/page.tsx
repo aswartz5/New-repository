@@ -94,7 +94,7 @@ export default async function ArticlePage({ params }: Props) {
             <div className="flex items-center gap-3">
               <Image
                 src="/images/logo/shield-icon-square.png"
-                alt=""
+                alt="Crossguard Cyber"
                 width={40}
                 height={40}
                 className="h-10 w-10 shrink-0 rounded-full border border-border-strong bg-card object-contain p-1.5"

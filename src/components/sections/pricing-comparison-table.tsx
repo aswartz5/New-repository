@@ -103,15 +103,21 @@ export default function PricingComparisonTable() {
                           className={cn("p-4 text-center", tier.featured && "bg-primary/5")}
                         >
                           {included ? (
-                            <Check
-                              className="mx-auto h-5 w-5 text-primary"
-                              aria-label="Included"
-                            />
+                            <>
+                              <Check
+                                className="mx-auto h-5 w-5 text-primary"
+                                aria-hidden="true"
+                              />
+                              <span className="sr-only">Included</span>
+                            </>
                           ) : (
-                            <Minus
-                              className="mx-auto h-4 w-4 text-muted-foreground/40"
-                              aria-label="Not included"
-                            />
+                            <>
+                              <Minus
+                                className="mx-auto h-4 w-4 text-muted-foreground/40"
+                                aria-hidden="true"
+                              />
+                              <span className="sr-only">Not included</span>
+                            </>
                           )}
                         </td>
                       );
