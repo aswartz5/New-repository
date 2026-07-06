@@ -1,8 +1,9 @@
-import { SITE_NAME, SITE_URL, ARTICLE_AUTHOR } from "@/lib/site";
+import { SITE_NAME, SITE_URL, AUTHORS } from "@/lib/site";
 import type { Article } from "@/lib/resources";
 
 export default function ArticleJsonLd({ article }: { article: Article }) {
   const url = `${SITE_URL}/resources/${article.slug}`;
+  const authorInfo = AUTHORS[article.author];
 
   const data = {
     "@context": "https://schema.org",
@@ -17,11 +18,14 @@ export default function ArticleJsonLd({ article }: { article: Article }) {
       "@id": url,
     },
     articleSection: article.category,
+    ...(article.tags.length > 0 && { keywords: article.tags.join(", ") }),
     author: {
       "@type": "Person",
-      name: ARTICLE_AUTHOR.name,
-      jobTitle: ARTICLE_AUTHOR.role,
-      url: `${SITE_URL}${ARTICLE_AUTHOR.profileHref}`,
+      name: article.author,
+      ...(authorInfo && {
+        jobTitle: authorInfo.role,
+        url: `${SITE_URL}${authorInfo.profileHref}`,
+      }),
     },
     publisher: {
       "@type": "Organization",

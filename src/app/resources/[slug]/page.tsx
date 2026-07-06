@@ -14,7 +14,7 @@ import RelatedArticles from "@/components/sections/related-articles";
 import SectionHeading from "@/components/ui/section-heading";
 import ArticleJsonLd from "@/components/seo/article-jsonld";
 import { ARTICLES, getArticle, getHeadings } from "@/lib/resources";
-import { SITE_URL, ARTICLE_AUTHOR } from "@/lib/site";
+import { SITE_URL, AUTHORS } from "@/lib/site";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -33,6 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: article.title,
     description: article.excerpt,
     alternates: { canonical: `/resources/${article.slug}` },
+    keywords: article.tags.length > 0 ? article.tags : undefined,
     openGraph: {
       title: article.title,
       description: article.excerpt,
@@ -52,6 +53,7 @@ export default async function ArticlePage({ params }: Props) {
 
   const headings = getHeadings(article.content);
   const articleUrl = `${SITE_URL}/resources/${article.slug}`;
+  const authorInfo = AUTHORS[article.author];
 
   return (
     <>
@@ -74,6 +76,19 @@ export default async function ArticlePage({ params }: Props) {
             {article.title}
           </h1>
 
+          {article.tags.length > 0 && (
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {article.tags.map((tag) => (
+                <li
+                  key={tag}
+                  className="rounded-full border border-border-strong bg-card px-2.5 py-1 text-xs font-medium text-muted-foreground"
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          )}
+
           <div className="mt-7 flex flex-wrap items-center justify-between gap-6 border-t border-border pt-6">
             <div className="flex items-center gap-3">
               <Image
@@ -84,12 +99,16 @@ export default async function ArticlePage({ params }: Props) {
                 className="h-10 w-10 shrink-0 rounded-full border border-border-strong bg-card object-contain p-1.5"
               />
               <div>
-                <Link
-                  href={ARTICLE_AUTHOR.profileHref}
-                  className="text-sm font-semibold text-foreground hover:text-primary"
-                >
-                  {ARTICLE_AUTHOR.name}
-                </Link>
+                {authorInfo ? (
+                  <Link
+                    href={authorInfo.profileHref}
+                    className="text-sm font-semibold text-foreground hover:text-primary"
+                  >
+                    {article.author}
+                  </Link>
+                ) : (
+                  <p className="text-sm font-semibold text-foreground">{article.author}</p>
+                )}
                 <div className="flex items-center gap-3 text-xs text-muted-foreground">
                   <span className="flex items-center gap-1">
                     <Calendar className="h-3.5 w-3.5" aria-hidden="true" />

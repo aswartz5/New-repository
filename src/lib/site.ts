@@ -25,10 +25,11 @@ export const SOCIAL_LINKS = {
   facebook: "https://www.facebook.com/profile.php?id=61587348163747",
 };
 
-export const ARTICLE_AUTHOR = {
-  name: "Spencer Heath",
-  role: "CTO, Founding Partner",
-  profileHref: "/about#spencer-heath",
+export const DEFAULT_AUTHOR = "Spencer Heath";
+
+export const AUTHORS: Record<string, { role: string; profileHref: string }> = {
+  "Spencer Heath": { role: "CTO, Founding Partner", profileHref: "/about#spencer-heath" },
+  "Alec Swartz": { role: "CEO, Founding Partner", profileHref: "/about#alec-swartz" },
 };
 
 export const NAV_LINKS = [
