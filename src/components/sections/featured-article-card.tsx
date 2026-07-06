@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
 import type { Article } from "@/lib/resources";
+import { ARTICLE_AUTHOR } from "@/lib/site";
 
 export default function FeaturedArticleCard({ article }: { article: Article }) {
   return (
@@ -34,7 +35,7 @@ export default function FeaturedArticleCard({ article }: { article: Article }) {
               height={32}
               className="h-8 w-8 shrink-0 rounded-full border border-border-strong bg-background object-contain p-1"
             />
-            <span className="text-sm font-medium text-foreground">Crossguard Cyber Team</span>
+            <span className="text-sm font-medium text-foreground">{ARTICLE_AUTHOR.name}</span>
           </div>
           <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <Calendar className="h-3.5 w-3.5" aria-hidden="true" />

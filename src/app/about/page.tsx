@@ -39,11 +39,13 @@ const VALUES = [
 // TODO: swap in real headshots when ready — src/app/about/page.tsx team cards.
 const TEAM = [
   {
+    slug: "alec-swartz",
     name: "Alec Swartz",
     role: "CEO, Founding Partner",
     bio: "Alec brings years of strategic leadership and business acumen to Crossguard Cyber. With a deep understanding of the operational challenges small and mid-sized businesses face, he ensures that our technology solutions align perfectly with our clients' growth objectives. Alec is passionate about building lasting partnerships and delivering transparent, value-driven IT services to the Hampton Roads community.",
   },
   {
+    slug: "spencer-heath",
     name: "Spencer Heath",
     role: "CTO, Founding Partner",
     bio: "As Chief Technology Officer, Spencer leads the technical vision and cybersecurity strategy at Crossguard Cyber. With extensive experience in network architecture, threat mitigation, and compliance, he designs robust systems that protect businesses from evolving digital threats. Spencer is dedicated to implementing enterprise-grade security measures tailored for the unique needs of local businesses.",
@@ -82,7 +84,10 @@ export default function AboutPage() {
           <div className="mx-auto mt-14 grid max-w-4xl grid-cols-1 gap-8 sm:grid-cols-2">
             {TEAM.map((member, index) => (
               <Reveal key={member.name} delay={index * 100}>
-                <div className="group overflow-hidden rounded-2xl border border-border-strong bg-card transition-all duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-[0_20px_50px_-20px_rgba(34,211,238,0.3)]">
+                <div
+                  id={member.slug}
+                  className="group scroll-mt-24 overflow-hidden rounded-2xl border border-border-strong bg-card transition-all duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-[0_20px_50px_-20px_rgba(34,211,238,0.3)]"
+                >
                   <div className="flex flex-col items-center gap-2 border-b border-border bg-background-alt py-10">
                     <span className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 text-primary transition-transform duration-200 group-hover:scale-110">
                       <UserRound className="h-10 w-10" aria-hidden="true" />

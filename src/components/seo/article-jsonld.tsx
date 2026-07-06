@@ -1,4 +1,4 @@
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL, ARTICLE_AUTHOR } from "@/lib/site";
 import type { Article } from "@/lib/resources";
 
 export default function ArticleJsonLd({ article }: { article: Article }) {
@@ -18,9 +18,10 @@ export default function ArticleJsonLd({ article }: { article: Article }) {
     },
     articleSection: article.category,
     author: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      url: SITE_URL,
+      "@type": "Person",
+      name: ARTICLE_AUTHOR.name,
+      jobTitle: ARTICLE_AUTHOR.role,
+      url: `${SITE_URL}${ARTICLE_AUTHOR.profileHref}`,
     },
     publisher: {
       "@type": "Organization",

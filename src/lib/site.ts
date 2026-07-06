@@ -25,6 +25,12 @@ export const SOCIAL_LINKS = {
   facebook: "https://www.facebook.com/profile.php?id=61587348163747",
 };
 
+export const ARTICLE_AUTHOR = {
+  name: "Spencer Heath",
+  role: "CTO, Founding Partner",
+  profileHref: "/about#spencer-heath",
+};
+
 export const NAV_LINKS = [
   { href: "/services", label: "Services" },
   { href: "/about", label: "About" },

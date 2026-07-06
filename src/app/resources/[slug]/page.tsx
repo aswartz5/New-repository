@@ -14,7 +14,7 @@ import RelatedArticles from "@/components/sections/related-articles";
 import SectionHeading from "@/components/ui/section-heading";
 import ArticleJsonLd from "@/components/seo/article-jsonld";
 import { ARTICLES, getArticle, getHeadings } from "@/lib/resources";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, ARTICLE_AUTHOR } from "@/lib/site";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -84,7 +84,12 @@ export default async function ArticlePage({ params }: Props) {
                 className="h-10 w-10 shrink-0 rounded-full border border-border-strong bg-card object-contain p-1.5"
               />
               <div>
-                <p className="text-sm font-semibold text-foreground">Crossguard Cyber Team</p>
+                <Link
+                  href={ARTICLE_AUTHOR.profileHref}
+                  className="text-sm font-semibold text-foreground hover:text-primary"
+                >
+                  {ARTICLE_AUTHOR.name}
+                </Link>
                 <div className="flex items-center gap-3 text-xs text-muted-foreground">
                   <span className="flex items-center gap-1">
                     <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
