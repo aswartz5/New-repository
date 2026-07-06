@@ -1,6 +1,7 @@
 import { CheckCircle2, Phone } from "lucide-react";
 import Button from "@/components/ui/button";
 import Reveal from "@/components/ui/reveal";
+import PricingComparisonTable from "@/components/sections/pricing-comparison-table";
 import { TIERS } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -58,6 +59,8 @@ export default function PricingTiers({ showVoipBanner = true }: { showVoipBanner
           </Reveal>
         ))}
       </div>
+
+      <PricingComparisonTable />
 
       {showVoipBanner && (
         <div className="mt-10 flex flex-col items-start justify-between gap-6 rounded-2xl border border-border-strong bg-card p-6 sm:flex-row sm:items-center sm:p-8">

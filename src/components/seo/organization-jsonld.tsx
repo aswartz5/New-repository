@@ -16,6 +16,29 @@ export default function OrganizationJsonLd() {
       name: state,
     })),
     priceRange: "$$",
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: BUSINESS.phoneHref,
+      email: BUSINESS.email,
+      contactType: "customer service",
+      areaServed: BUSINESS.serviceStates,
+      availableLanguage: ["English"],
+    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
+        opens: "08:00",
+        closes: "17:00",
+      },
+    ],
     sameAs: [],
   };
 

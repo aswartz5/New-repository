@@ -6,6 +6,7 @@ import TrustBadges from "@/components/sections/trust-badges";
 import QuizEngine from "@/components/assessment/quiz-engine";
 import Button from "@/components/ui/button";
 import Reveal from "@/components/ui/reveal";
+import HowToJsonLd from "@/components/seo/howto-jsonld";
 
 export const metadata: Metadata = {
   title: "Free IT Risk Assessment",
@@ -47,6 +48,11 @@ const CHECKLIST = [
 export default function AssessmentPage() {
   return (
     <>
+      <HowToJsonLd
+        name="How the Crossguard Cyber free IT risk assessment works"
+        description="Three steps to a clearer picture of your business's IT and security risk."
+        steps={STEPS}
+      />
       <section className="bg-grid bg-glow border-b border-border py-20 sm:py-24">
         <Container>
           <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2">

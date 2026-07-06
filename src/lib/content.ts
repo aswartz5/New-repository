@@ -1,3 +1,56 @@
+export type PricingComparisonRow = {
+  feature: string;
+  guard: boolean;
+  fortify: boolean;
+  command: boolean;
+};
+
+export const PRICING_COMPARISON: PricingComparisonRow[] = [
+  { feature: "24/7 System Monitoring & Alerting", guard: true, fortify: true, command: true },
+  {
+    feature: "User Management (M365 Identity, Access and Security)",
+    guard: true,
+    fortify: true,
+    command: true,
+  },
+  { feature: "Managed EDR — 24/7 SOC Partner", guard: true, fortify: true, command: true },
+  {
+    feature: "Monthly Proactive Maintenance & Patching",
+    guard: true,
+    fortify: true,
+    command: true,
+  },
+  { feature: "MFA Implementation & Enforcement", guard: true, fortify: true, command: true },
+  {
+    feature: "Security Hardening & Policy Enforcement",
+    guard: false,
+    fortify: true,
+    command: true,
+  },
+  { feature: "Device & User Risk Monitoring", guard: false, fortify: true, command: true },
+  { feature: "Bi-Annual Security Reports", guard: false, fortify: true, command: true },
+  { feature: "Higher Priority Response Times", guard: false, fortify: true, command: true },
+  {
+    feature: "Compliance Alignment (HIPAA, CMMC, PCI-DSS)",
+    guard: false,
+    fortify: false,
+    command: true,
+  },
+  {
+    feature: "Executive Security Reporting & Risk Insights",
+    guard: false,
+    fortify: false,
+    command: true,
+  },
+  {
+    feature: "vCISO-Level Guidance & Security Strategy",
+    guard: false,
+    fortify: false,
+    command: true,
+  },
+  { feature: "Priority Incident Response", guard: false, fortify: false, command: true },
+];
+
 export type Tier = {
   name: string;
   price: string;
@@ -61,6 +114,7 @@ export type Service = {
   slug: string;
   name: string;
   shortDescription: string;
+  definition: string;
   description: string;
   bullets: string[];
   icon: "shield" | "server" | "lock" | "phone" | "compass" | "chart";
@@ -72,6 +126,8 @@ export const SERVICES: Service[] = [
     name: "Managed IT Support",
     shortDescription:
       "Your outsourced IT department — proactive maintenance, help desk, and infrastructure management.",
+    definition:
+      "Managed IT support is the outsourced management of a company's day-to-day technology — monitoring, maintenance, and help desk — handled by a third-party provider instead of an in-house team.",
     description:
       "Stop firefighting IT issues. Our managed IT support keeps your systems patched, monitored, and running, with a real help desk your team can actually reach when something breaks.",
     bullets: [
@@ -89,6 +145,8 @@ export const SERVICES: Service[] = [
     name: "Cybersecurity & Managed EDR",
     shortDescription:
       "24/7 threat detection and response backed by a dedicated SOC partner.",
+    definition:
+      "Managed EDR (endpoint detection and response) is a security service that continuously monitors devices for suspicious behavior and enables a security team to detect, investigate, and stop attacks in real time.",
     description:
       "Antivirus alone isn't a defense strategy. We deploy managed endpoint detection and response (EDR) monitored by a 24/7 Security Operations Center, so threats get caught and contained before they become incidents.",
     bullets: [
@@ -106,6 +164,8 @@ export const SERVICES: Service[] = [
     name: "Compliance Alignment",
     shortDescription:
       "HIPAA, CMMC, PCI-DSS, and cyber-insurance readiness — without the guesswork.",
+    definition:
+      "Compliance alignment is the process of mapping your IT environment and security policies to the specific requirements of frameworks like HIPAA, CMMC, or PCI-DSS.",
     description:
       "Regulators and cyber-insurance carriers expect documented controls. We map your environment to the frameworks that matter to your industry and keep you audit-ready year-round.",
     bullets: [
@@ -122,6 +182,8 @@ export const SERVICES: Service[] = [
     name: "Business VoIP",
     shortDescription:
       "Fully managed, crystal-clear phone systems tailored for your team.",
+    definition:
+      "VoIP (Voice over Internet Protocol) is a phone system that carries calls over the internet instead of traditional phone lines, enabling features like mobile apps, auto-attendants, and call routing.",
     description:
       "Ditch the legacy phone system. Our managed VoIP gives your team enterprise call quality, mobile apps, and simple admin controls — all supported by the same team that manages your IT.",
     bullets: [
@@ -138,6 +200,8 @@ export const SERVICES: Service[] = [
     name: "vCISO & Security Strategy",
     shortDescription:
       "Executive-level security guidance without the executive-level salary.",
+    definition:
+      "A vCISO (virtual Chief Information Security Officer) is an outsourced security executive who provides strategic risk guidance, budget planning, and executive reporting without the cost of a full-time hire.",
     description:
       "Get strategic, board-ready security guidance from a virtual Chief Information Security Officer — risk roadmaps, budget planning, and executive reporting included.",
     bullets: [
@@ -154,6 +218,8 @@ export const SERVICES: Service[] = [
     name: "Cloud & Backup",
     shortDescription:
       "Cloud infrastructure and business continuity so downtime doesn't cost you.",
+    definition:
+      "Cloud and backup services combine cloud infrastructure management with automated data backup and disaster recovery, so your business can keep running through an outage or data loss event.",
     description:
       "From cloud migrations to backup and disaster recovery, we make sure your data is protected and your business can keep running no matter what happens.",
     bullets: [

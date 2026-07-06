@@ -87,6 +87,7 @@ export default function ServicesPage() {
                     <h2 className="mt-6 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
                       {service.name}
                     </h2>
+                    <p className="mt-3 text-sm font-medium text-primary">{service.definition}</p>
                     <p className="mt-4 text-base leading-relaxed text-muted-foreground">
                       {service.description}
                     </p>
