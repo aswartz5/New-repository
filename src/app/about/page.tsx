@@ -42,13 +42,19 @@ const TEAM = [
     slug: "alec-swartz",
     name: "Alec Swartz",
     role: "CEO, Founding Partner",
-    bio: "Alec brings years of strategic leadership and business acumen to Crossguard Cyber. With a deep understanding of the operational challenges small and mid-sized businesses face, he ensures that our technology solutions align perfectly with our clients' growth objectives. Alec is passionate about building lasting partnerships and delivering transparent, value-driven IT services to the Hampton Roads community.",
+    bio: [
+      "Alec brings years of strategic leadership and business acumen to Crossguard Cyber. With a deep understanding of the operational challenges small and mid-sized businesses face, he ensures that our technology solutions align perfectly with our clients' growth objectives. Alec is passionate about building lasting partnerships and delivering transparent, value-driven IT services to the Hampton Roads community.",
+    ],
   },
   {
     slug: "spencer-heath",
     name: "Spencer Heath",
-    role: "CTO, Founding Partner",
-    bio: "As Chief Technology Officer, Spencer leads the technical vision and cybersecurity strategy at Crossguard Cyber. With extensive experience in network architecture, threat mitigation, and compliance, he designs robust systems that protect businesses from evolving digital threats. Spencer is dedicated to implementing enterprise-grade security measures tailored for the unique needs of local businesses.",
+    role: "Co-Founder & Chief Technology Officer",
+    bio: [
+      "Spencer Heath is the Co-Founder and Chief Technology Officer of Crossguard Cyber, where he leads the company's technical strategy and security operations. He brings eight years of experience in high stakes defensive cyber operations, giving him a depth of expertise that small and mid-sized businesses rarely have access to outside of large enterprises and government agencies.",
+      "Spencer holds a GIAC Certified Forensic Analyst (GCFA) certification and is an Offensive Security Certified Professional (OSCP), a combination that reflects his well rounded command of both network defense and offensive security tactics.",
+      "Spencer founded Crossguard Cyber to close a gap he saw across Hampton Roads and Northern North Carolina, where local businesses were often underserved by generic IT providers or priced out of real cybersecurity protection entirely. Under his leadership, Crossguard's Guard, Fortify, and Command service tiers deliver enterprise grade security built for businesses of every size.",
+    ],
   },
 ];
 
@@ -99,9 +105,11 @@ export default function AboutPage() {
                   <div className="p-7">
                     <p className="text-lg font-bold text-foreground">{member.name}</p>
                     <p className="mt-0.5 text-sm font-semibold text-primary">{member.role}</p>
-                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                      {member.bio}
-                    </p>
+                    <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground">
+                      {member.bio.map((paragraph, i) => (
+                        <p key={i}>{paragraph}</p>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </Reveal>

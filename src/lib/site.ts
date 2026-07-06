@@ -28,7 +28,10 @@ export const SOCIAL_LINKS = {
 export const DEFAULT_AUTHOR = "Spencer Heath";
 
 export const AUTHORS: Record<string, { role: string; profileHref: string }> = {
-  "Spencer Heath": { role: "CTO, Founding Partner", profileHref: "/about#spencer-heath" },
+  "Spencer Heath": {
+    role: "Co-Founder & Chief Technology Officer",
+    profileHref: "/about#spencer-heath",
+  },
   "Alec Swartz": { role: "CEO, Founding Partner", profileHref: "/about#alec-swartz" },
 };
 
