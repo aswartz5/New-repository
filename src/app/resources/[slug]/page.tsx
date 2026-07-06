@@ -1,0 +1,162 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, Calendar, Clock, ClipboardCheck } from "lucide-react";
+import Container from "@/components/ui/container";
+import Button from "@/components/ui/button";
+import CTASection from "@/components/sections/cta-section";
+import ArticleContent from "@/components/sections/article-content";
+import ReadingProgress from "@/components/sections/reading-progress";
+import TableOfContents from "@/components/sections/table-of-contents";
+import ShareButtons from "@/components/sections/share-buttons";
+import RelatedArticles from "@/components/sections/related-articles";
+import SectionHeading from "@/components/ui/section-heading";
+import ArticleJsonLd from "@/components/seo/article-jsonld";
+import { ARTICLES, getArticle, getHeadings } from "@/lib/resources";
+import { SITE_URL } from "@/lib/site";
+
+type Props = {
+  params: Promise<{ slug: string }>;
+};
+
+export function generateStaticParams() {
+  return ARTICLES.map((article) => ({ slug: article.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const article = getArticle(slug);
+  if (!article) return {};
+
+  return {
+    title: article.title,
+    description: article.excerpt,
+    alternates: { canonical: `/resources/${article.slug}` },
+    openGraph: {
+      title: article.title,
+      description: article.excerpt,
+      type: "article",
+      publishedTime: article.date,
+    },
+  };
+}
+
+export default async function ArticlePage({ params }: Props) {
+  const { slug } = await params;
+  const article = getArticle(slug);
+
+  if (!article) {
+    notFound();
+  }
+
+  const headings = getHeadings(article.content);
+  const articleUrl = `${SITE_URL}/resources/${article.slug}`;
+
+  return (
+    <>
+      <ArticleJsonLd article={article} />
+
+      <section className="bg-grid bg-glow border-b border-border">
+        <Container className="max-w-3xl py-14 sm:py-16">
+          <Link
+            href="/resources"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Back to Resources
+          </Link>
+
+          <span className="mt-6 inline-flex w-fit items-center rounded-full border border-border-strong bg-card px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
+            {article.category}
+          </span>
+          <h1 className="text-balance mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+            {article.title}
+          </h1>
+
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-6 border-t border-border pt-6">
+            <div className="flex items-center gap-3">
+              <Image
+                src="/images/logo/shield-icon-square.png"
+                alt=""
+                width={40}
+                height={40}
+                className="h-10 w-10 shrink-0 rounded-full border border-border-strong bg-card object-contain p-1.5"
+              />
+              <div>
+                <p className="text-sm font-semibold text-foreground">Crossguard Cyber Team</p>
+                <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                  <span className="flex items-center gap-1">
+                    <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                    {new Date(article.date).toLocaleDateString("en-US", {
+                      month: "long",
+                      day: "numeric",
+                      year: "numeric",
+                    })}
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                    {article.readTime}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <ShareButtons url={articleUrl} title={article.title} />
+          </div>
+        </Container>
+      </section>
+
+      <ReadingProgress targetId="article-body" />
+
+      <article className="py-12 sm:py-16">
+        <Container>
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_260px]">
+            <div id="article-body" className="max-w-3xl">
+              <ArticleContent content={article.content} />
+            </div>
+
+            <aside className="hidden lg:block">
+              <div className="sticky top-28 space-y-6">
+                <TableOfContents headings={headings} />
+                <div className="rounded-2xl border border-border-strong bg-card p-5">
+                  <p className="text-sm font-semibold text-foreground">
+                    Not sure where you stand?
+                  </p>
+                  <p className="mt-1.5 text-sm text-muted-foreground">
+                    Get a free, no-obligation IT risk assessment.
+                  </p>
+                  <Button
+                    href="/assessment"
+                    variant="primary"
+                    size="md"
+                    className="mt-4 w-full"
+                    icon={<ClipboardCheck className="h-4 w-4" aria-hidden="true" />}
+                  >
+                    Start Assessment
+                  </Button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </Container>
+      </article>
+
+      <section className="border-t border-border py-20 sm:py-24">
+        <Container>
+          <SectionHeading eyebrow="Keep reading" title="More from the Resources hub" />
+          <div className="mt-12">
+            <RelatedArticles current={article} />
+          </div>
+        </Container>
+      </section>
+
+      <div className="pb-20 sm:pb-28">
+        <CTASection
+          title="Ready to put this into practice?"
+          description="Get a free IT risk assessment and see exactly where your business stands today."
+        />
+      </div>
+    </>
+  );
+}

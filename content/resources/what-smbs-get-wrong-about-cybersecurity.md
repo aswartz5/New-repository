@@ -1,0 +1,32 @@
+---
+title: "What SMBs Get Wrong About Cybersecurity (And How to Fix It)"
+category: "Cybersecurity"
+excerpt: "Small businesses are the most targeted, least protected segment for cyberattacks. Here are the most common mistakes — and what actually reduces risk."
+date: "2026-04-03"
+---
+
+"We're too small to be a target" is the most expensive assumption in small business cybersecurity. Attackers don't manually pick targets — they run automated scans looking for the easiest way in, and small businesses are disproportionately easy. Here are the mistakes we see most often, and what actually fixes them.
+
+## Mistake: Treating antivirus as a full security program
+
+Traditional antivirus catches known threats. It does almost nothing against modern ransomware, credential theft, or living-off-the-land attacks. Managed EDR (endpoint detection and response) backed by 24/7 monitoring catches behavior, not just signatures — and that difference is what stops real incidents.
+
+## Mistake: No multi-factor authentication
+
+The majority of account compromises we see could have been stopped by MFA alone. It's one of the highest-impact, lowest-cost security controls available, and it should be enforced everywhere — email, VPN, admin accounts, everything.
+
+## Mistake: Backups that have never been tested
+
+A backup you haven't tested is a backup you don't actually have. Ransomware-resilient backup strategies include offline or immutable copies and regular restore testing — not just a checkbox in a backup dashboard.
+
+## Mistake: No security awareness training
+
+Your employees are your largest attack surface and your best defense, depending on whether they're trained. Regular, realistic phishing simulations and short training sessions measurably reduce click-through rates over time.
+
+## Mistake: Waiting for a compliance mandate to act
+
+Many businesses only invest in security once a client, insurer, or regulator forces the issue. By then, you're often paying more, on a worse timeline, under more pressure. Getting ahead of it — before it's mandatory — is both cheaper and safer.
+
+## The fix: security-first management
+
+None of this requires an enterprise security team. It requires a provider that treats security as the default, not an add-on — which is exactly how every Crossguard plan is built, starting with our Guard tier.

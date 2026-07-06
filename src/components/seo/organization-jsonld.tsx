@@ -1,0 +1,29 @@
+import { SITE_NAME, SITE_URL, BUSINESS } from "@/lib/site";
+
+export default function OrganizationJsonLd() {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: SITE_NAME,
+    url: SITE_URL,
+    logo: `${SITE_URL}/images/logo/Crossguard_Logo.svg`,
+    description:
+      "Managed IT support and cybersecurity services for small and mid-sized businesses, including 24/7 monitoring, managed EDR, compliance alignment, and vCISO guidance.",
+    telephone: BUSINESS.phoneHref,
+    email: BUSINESS.email,
+    areaServed: BUSINESS.serviceStates.map((state) => ({
+      "@type": "State",
+      name: state,
+    })),
+    priceRange: "$$",
+    sameAs: [],
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      // eslint-disable-next-line react/no-danger
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}
