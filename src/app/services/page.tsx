@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
-import { CheckCircle2, ClipboardCheck, PhoneCall } from "lucide-react";
+import { ClipboardCheck, PhoneCall } from "lucide-react";
 import Container from "@/components/ui/container";
 import Button from "@/components/ui/button";
 import SectionHeading from "@/components/ui/section-heading";
-import { ICON_MAP } from "@/components/ui/icon-map";
 import CTASection from "@/components/sections/cta-section";
 import PricingTiers from "@/components/sections/pricing-tiers";
-import Reveal from "@/components/ui/reveal";
+import ServicesConsole from "@/components/sections/services-console";
 import PricingJsonLd from "@/components/seo/pricing-jsonld";
 import { SERVICES } from "@/lib/content";
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Managed IT & Cybersecurity Services",
@@ -57,7 +55,7 @@ export default function ServicesPage() {
             </div>
           </div>
 
-          <nav aria-label="Jump to service" className="mt-12 flex flex-wrap justify-center gap-3">
+          <nav aria-label="Jump to service" className="mt-12 flex flex-wrap justify-center gap-3 lg:hidden">
             {SERVICES.map((service) => (
               <a
                 key={service.slug}
@@ -77,60 +75,22 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      {SERVICES.map((service, index) => {
-        const Icon = ICON_MAP[service.icon];
-        const alt = index % 2 === 1;
-        return (
-          <section
-            key={service.slug}
-            id={service.slug}
-            className={cn("scroll-mt-24 border-b border-border py-20", alt && "bg-background-alt")}
-          >
-            <Container>
-              <Reveal>
-                <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-                  <div>
-                    <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                      <Icon className="h-7 w-7" aria-hidden="true" />
-                    </span>
-                    <h2 className="mt-6 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                      {service.name}
-                    </h2>
-                    <p className="mt-3 text-sm font-medium text-primary">{service.definition}</p>
-                    <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-                      {service.description}
-                    </p>
-                    <div className="mt-8">
-                      <Button href="/contact" variant="outline" size="md">
-                        Ask about {service.name}
-                      </Button>
-                    </div>
-                  </div>
-
-                  <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    {service.bullets.map((bullet) => (
-                      <li
-                        key={bullet}
-                        className="flex items-start gap-3 rounded-xl border border-border-strong bg-card p-4 text-sm text-foreground transition-colors duration-200 hover:border-primary/50"
-                      >
-                        <CheckCircle2
-                          className="mt-0.5 h-5 w-5 shrink-0 text-primary"
-                          aria-hidden="true"
-                        />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
-            </Container>
-          </section>
-        );
-      })}
+      <section className="border-b border-border py-20 sm:py-24">
+        <Container>
+          <SectionHeading
+            eyebrow="What we monitor"
+            title="One team, six systems working together"
+            description="Every service below is handled by the same team, watching the same environment — not a pile of disconnected vendors you have to coordinate yourself."
+          />
+          <div className="mt-14">
+            <ServicesConsole />
+          </div>
+        </Container>
+      </section>
 
       <section
         id="pricing"
-        className="scroll-mt-24 border-t border-border bg-background-alt py-20 sm:py-28"
+        className="scroll-mt-24 border-b border-border bg-background-alt py-20 sm:py-28"
       >
         <Container>
           <SectionHeading
