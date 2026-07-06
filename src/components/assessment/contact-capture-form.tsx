@@ -1,15 +1,28 @@
 "use client";
 
 import { useId, useRef, useState, type FormEvent } from "react";
+import Script from "next/script";
 import Button from "@/components/ui/button";
 import { EMPLOYEE_COUNT_OPTIONS, type ContactInfo } from "@/lib/quiz";
 
 const inputClass =
   "w-full rounded-lg border border-border-strong bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none";
 
+const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+
+declare global {
+  interface Window {
+    grecaptcha?: {
+      ready: (callback: () => void) => void;
+      execute: (siteKey: string, options: { action: string }) => Promise<string>;
+    };
+  }
+}
+
 export type SubmissionMeta = {
   honeypot: string;
   elapsedMs: number;
+  recaptchaToken: string;
 };
 
 export default function ContactCaptureForm({
@@ -22,9 +35,28 @@ export default function ContactCaptureForm({
   const formId = useId();
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [verifying, setVerifying] = useState(false);
   const renderedAt = useRef(Date.now());
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function getRecaptchaToken(): Promise<string> {
+    if (!RECAPTCHA_SITE_KEY || !window.grecaptcha) return "";
+    try {
+      return await new Promise<string>((resolve, reject) => {
+        window.grecaptcha!.ready(() => {
+          window
+            .grecaptcha!.execute(RECAPTCHA_SITE_KEY, { action: "assessment_submit" })
+            .then(resolve)
+            .catch(reject);
+        });
+      });
+    } catch {
+      // Non-blocking: if reCAPTCHA fails to load/execute, the honeypot and
+      // timing checks still apply server-side.
+      return "";
+    }
+  }
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     const info: ContactInfo = {
@@ -34,10 +66,6 @@ export default function ContactCaptureForm({
       phone: String(form.get("phone") ?? "").trim(),
       companyName: String(form.get("companyName") ?? "").trim(),
       employeeCount: String(form.get("employeeCount") ?? ""),
-    };
-    const meta: SubmissionMeta = {
-      honeypot: String(form.get("company_site") ?? ""),
-      elapsedMs: Date.now() - renderedAt.current,
     };
 
     if (!info.firstName || !info.email) {
@@ -49,11 +77,27 @@ export default function ContactCaptureForm({
       return;
     }
     setError(null);
+
+    setVerifying(true);
+    const recaptchaToken = await getRecaptchaToken();
+    setVerifying(false);
+
+    const meta: SubmissionMeta = {
+      honeypot: String(form.get("company_site") ?? ""),
+      elapsedMs: Date.now() - renderedAt.current,
+      recaptchaToken,
+    };
     onSubmit(info, meta);
   }
 
   return (
     <div className="rounded-2xl border border-border-strong bg-card p-8 sm:p-10">
+      {RECAPTCHA_SITE_KEY && (
+        <Script
+          src={`https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`}
+          strategy="afterInteractive"
+        />
+      )}
       <h2 className="text-xl font-bold text-foreground">Almost there — where should we send it?</h2>
       <p className="mt-2 text-sm text-muted-foreground">
         Enter your info to unlock your full report and personalized recommendations.
@@ -176,9 +220,43 @@ export default function ContactCaptureForm({
 
         {error && <p className="text-sm font-medium text-destructive">{error}</p>}
 
-        <Button type="submit" variant="primary" size="lg" className="w-full" disabled={submitting}>
-          {submitting ? "Preparing Your Report..." : "Show Me My Full Report"}
+        <Button
+          type="submit"
+          variant="primary"
+          size="lg"
+          className="w-full"
+          disabled={submitting || verifying}
+        >
+          {verifying
+            ? "Verifying..."
+            : submitting
+              ? "Preparing Your Report..."
+              : "Show Me My Full Report"}
         </Button>
+
+        {RECAPTCHA_SITE_KEY && (
+          <p className="text-center text-xs text-muted-foreground/70">
+            This site is protected by reCAPTCHA and the Google{" "}
+            <a
+              href="https://policies.google.com/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-primary"
+            >
+              Privacy Policy
+            </a>{" "}
+            and{" "}
+            <a
+              href="https://policies.google.com/terms"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-primary"
+            >
+              Terms of Service
+            </a>{" "}
+            apply.
+          </p>
+        )}
       </form>
     </div>
   );
