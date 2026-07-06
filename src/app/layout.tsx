@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
 import OrganizationJsonLd from "@/components/seo/organization-jsonld";
+import CookieConsent from "@/components/sections/cookie-consent";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import "./globals.css";
 
@@ -79,10 +79,8 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <CookieConsent gaId={process.env.NEXT_PUBLIC_GA_ID} />
       </body>
-      {process.env.NEXT_PUBLIC_GA_ID && (
-        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
-      )}
     </html>
   );
 }

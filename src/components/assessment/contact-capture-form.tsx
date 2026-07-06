@@ -1,22 +1,28 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent } from "react";
 import Button from "@/components/ui/button";
 import { EMPLOYEE_COUNT_OPTIONS, type ContactInfo } from "@/lib/quiz";
 
 const inputClass =
   "w-full rounded-lg border border-border-strong bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none";
 
+export type SubmissionMeta = {
+  honeypot: string;
+  elapsedMs: number;
+};
+
 export default function ContactCaptureForm({
   onSubmit,
   submitting,
 }: {
-  onSubmit: (info: ContactInfo) => void;
+  onSubmit: (info: ContactInfo, meta: SubmissionMeta) => void;
   submitting?: boolean;
 }) {
   const formId = useId();
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const renderedAt = useRef(Date.now());
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -29,6 +35,10 @@ export default function ContactCaptureForm({
       companyName: String(form.get("companyName") ?? "").trim(),
       employeeCount: String(form.get("employeeCount") ?? ""),
     };
+    const meta: SubmissionMeta = {
+      honeypot: String(form.get("company_site") ?? ""),
+      elapsedMs: Date.now() - renderedAt.current,
+    };
 
     if (!info.firstName || !info.email) {
       setError("Please enter your name and email to see your results.");
@@ -39,7 +49,7 @@ export default function ContactCaptureForm({
       return;
     }
     setError(null);
-    onSubmit(info);
+    onSubmit(info, meta);
   }
 
   return (
@@ -50,6 +60,17 @@ export default function ContactCaptureForm({
       </p>
 
       <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
+        <div className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+          <label htmlFor={`${formId}-company_site`}>Company Site</label>
+          <input
+            id={`${formId}-company_site`}
+            name="company_site"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </div>
+
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor={`${formId}-firstName`} className="text-sm font-medium text-foreground">

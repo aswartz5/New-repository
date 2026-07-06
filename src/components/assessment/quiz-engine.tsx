@@ -6,7 +6,9 @@ import QuizIntro from "@/components/assessment/quiz-intro";
 import QuizProgress from "@/components/assessment/quiz-progress";
 import QuestionStep from "@/components/assessment/question-step";
 import TeaserResult from "@/components/assessment/teaser-result";
-import ContactCaptureForm from "@/components/assessment/contact-capture-form";
+import ContactCaptureForm, {
+  type SubmissionMeta,
+} from "@/components/assessment/contact-capture-form";
 import ResultsReport from "@/components/assessment/results-report";
 import {
   ANSWER_LABELS,
@@ -57,7 +59,7 @@ export default function QuizEngine() {
     setIndex((i) => Math.max(0, i - 1));
   }
 
-  async function handleCapture(info: ContactInfo) {
+  async function handleCapture(info: ContactInfo, meta: SubmissionMeta) {
     setContact(info);
     setSubmitting(true);
 
@@ -73,6 +75,7 @@ export default function QuizEngine() {
     const payload = {
       submittedAt: new Date().toISOString(),
       contact: info,
+      security: meta,
       assessment: {
         overallScorePercent: finalResult.overallScorePercent,
         riskBand: finalResult.riskBand,
