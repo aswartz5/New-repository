@@ -12,6 +12,9 @@ export type Article = {
   date: string;
   readTime: string;
   content: string;
+  /** Optional path under /public to a real cover photo, e.g. "/images/resources/my-post/cover.jpg".
+   * When omitted, a branded cover image is generated automatically. */
+  coverImage?: string;
 };
 
 export type Heading = {
@@ -43,6 +46,7 @@ function readArticleFile(filename: string): Article {
     date: data.date,
     readTime: `${Math.max(1, Math.round(readingTime(content).minutes))} min read`,
     content,
+    coverImage: data.coverImage,
   };
 }
 

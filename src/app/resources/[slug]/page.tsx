@@ -109,6 +109,17 @@ export default async function ArticlePage({ params }: Props) {
 
             <ShareButtons url={articleUrl} title={article.title} />
           </div>
+
+          <div className="relative mt-10 aspect-[1200/630] w-full overflow-hidden rounded-2xl border border-border-strong bg-background-alt">
+            <Image
+              src={`/resources/${article.slug}/opengraph-image`}
+              alt=""
+              fill
+              className="object-cover"
+              unoptimized
+              priority
+            />
+          </div>
         </Container>
       </section>
 
