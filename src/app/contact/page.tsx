@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Phone, Mail, Clock, MapPin } from "lucide-react";
 import Container from "@/components/ui/container";
-import GHLEmbedForm from "@/components/sections/ghl-embed-form";
+import ContactForm from "@/components/sections/contact-form";
 import { BUSINESS } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -92,11 +92,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <GHLEmbedForm
-            formId="atInxMkvaF8IIv3PuTmp"
-            formName="Crossguard Cyber Contact Form"
-            height={560}
-          />
+          <ContactForm />
         </div>
       </Container>
     </section>
