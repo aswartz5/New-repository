@@ -1,12 +1,13 @@
-import { SITE_NAME, SITE_URL, BUSINESS, SOCIAL_LINKS } from "@/lib/site";
+import { SITE_NAME, SITE_URL, BUSINESS, SOCIAL_LINKS, AUTHORS } from "@/lib/site";
 
 export default function OrganizationJsonLd() {
   const data = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": ["ProfessionalService", "LocalBusiness"],
     name: SITE_NAME,
     url: SITE_URL,
     logo: `${SITE_URL}/images/logo/Crossguard_Logo.svg`,
+    image: `${SITE_URL}/images/logo/shield-icon-square.png`,
     description:
       "Managed IT support and cybersecurity services for small and mid-sized businesses, including 24/7 monitoring, managed EDR, compliance alignment, and vCISO guidance.",
     telephone: BUSINESS.phoneHref,
@@ -16,6 +17,12 @@ export default function OrganizationJsonLd() {
       name: state,
     })),
     priceRange: "$$",
+    founder: Object.entries(AUTHORS).map(([name, info]) => ({
+      "@type": "Person",
+      name,
+      jobTitle: info.role,
+      url: `${SITE_URL}${info.profileHref}`,
+    })),
     contactPoint: {
       "@type": "ContactPoint",
       telephone: BUSINESS.phoneHref,
