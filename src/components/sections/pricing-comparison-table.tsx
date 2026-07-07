@@ -29,7 +29,7 @@ export default function PricingComparisonTable() {
   }, []);
 
   return (
-    <div className="mt-16">
+    <div className="mt-16 hidden md:block">
       <h3
         id="plan-comparison-heading"
         className="text-xl font-bold tracking-tight text-foreground sm:text-2xl"
