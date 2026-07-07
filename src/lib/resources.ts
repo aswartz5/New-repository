@@ -15,6 +15,7 @@ export type Article = {
   content: string;
   author: string;
   tags: string[];
+  keyTakeaways: string[];
   /** Optional path under /public to a real cover photo, e.g. "/images/resources/my-post/cover.jpg".
    * When omitted, a branded cover image is generated automatically. */
   coverImage?: string;
@@ -51,6 +52,7 @@ function readArticleFile(filename: string): Article {
     content,
     author: data.author || DEFAULT_AUTHOR,
     tags: Array.isArray(data.tags) ? data.tags : [],
+    keyTakeaways: Array.isArray(data.keyTakeaways) ? data.keyTakeaways : [],
     coverImage: data.coverImage,
   };
 }

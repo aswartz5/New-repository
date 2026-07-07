@@ -3,6 +3,11 @@ title: "What SMBs Get Wrong About Cybersecurity (And How to Fix It)"
 category: "Cybersecurity"
 excerpt: "Small businesses are the most targeted, least protected segment for cyberattacks. Here are the most common mistakes — and what actually reduces risk."
 date: "2026-04-03"
+keyTakeaways:
+  - "Attackers run automated scans for easy targets — small businesses are not too small to be a target."
+  - "Traditional antivirus alone doesn't stop modern ransomware or credential theft; managed EDR with 24/7 monitoring catches behavior, not just known signatures."
+  - "Multi-factor authentication is one of the highest-impact, lowest-cost controls available and should be enforced on every account."
+  - "An untested backup isn't a real backup — ransomware-resilient strategies require offline or immutable copies and regular restore testing."
 ---
 
 "We're too small to be a target" is the most expensive assumption in small business cybersecurity. Attackers don't manually pick targets — they run automated scans looking for the easiest way in, and small businesses are disproportionately easy. Here are the mistakes we see most often, and what actually fixes them.

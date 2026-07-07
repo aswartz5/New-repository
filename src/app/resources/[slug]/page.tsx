@@ -7,6 +7,7 @@ import Container from "@/components/ui/container";
 import Button from "@/components/ui/button";
 import CTASection from "@/components/sections/cta-section";
 import ArticleContent from "@/components/sections/article-content";
+import KeyTakeaways from "@/components/sections/key-takeaways";
 import ReadingProgress from "@/components/sections/reading-progress";
 import TableOfContents from "@/components/sections/table-of-contents";
 import SummarizeWithAI from "@/components/sections/summarize-with-ai";
@@ -149,6 +150,7 @@ export default async function ArticlePage({ params }: Props) {
         <Container>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_260px]">
             <div id="article-body" className="max-w-3xl">
+              <KeyTakeaways points={article.keyTakeaways} />
               <ArticleContent content={article.content} />
             </div>
 

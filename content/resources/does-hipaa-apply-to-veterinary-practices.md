@@ -5,6 +5,11 @@ excerpt: "Most vet clinics assume HIPAA covers them. It doesn't. Here's what act
 date: "2026-07-06"
 tags: ["HIPAA", "Veterinary Compliance", "Data Privacy"]
 author: "Spencer Heath"
+keyTakeaways:
+  - "HIPAA does not apply to veterinary practices — it only covers human health information handled by covered entities and their business associates."
+  - "Real obligations still apply: state breach notification law, DEA recordkeeping for controlled substances, PCI DSS for card payments, and AVMA privacy guidance."
+  - "Ransomware and data breaches are still a serious operational and reputational risk, regardless of which regulation technically governs the data."
+  - "A practical baseline includes MFA everywhere, tested backups, a secured controlled substance log, and knowing your state's breach notification timeline."
 ---
 
 If you run a veterinary practice, you've probably heard a client, a vendor, or even your own front desk mention "HIPAA compliance" at some point. It's a reasonable assumption to make. You handle sensitive records, you take payments, you store personal information about your clients. The problem is that assumption is wrong, and believing it can leave your practice less protected, not more.
