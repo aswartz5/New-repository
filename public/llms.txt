@@ -1,0 +1,55 @@
+# Crossguard Cyber
+
+> Managed IT and cybersecurity for small and mid-sized businesses (SMBs), based in Hampton Roads, Virginia. Crossguard Cyber combines a full IT help desk with 24/7 managed EDR (endpoint detection and response) backed by a dedicated Security Operations Center (SOC), plus compliance alignment for frameworks like HIPAA, CMMC, and PCI-DSS.
+
+Crossguard Cyber serves SMBs across Virginia, North Carolina, South Carolina, Maryland, West Virginia, and Washington D.C., with remote support available nationwide. Support hours are Monday–Saturday, 8 AM–5 PM, with 24/7 on-call coverage for emergencies. Phone: (757) 586-1776. Email: info@crossguardcyber.com.
+
+## Services
+
+- [Managed IT Support](https://www.crossguardcyber.com/services#managed-it): Outsourced IT department — 24/7 system monitoring, unlimited remote & on-site help desk, patch management, Microsoft 365/Google Workspace administration, and vendor management.
+- [Cybersecurity & Managed EDR](https://www.crossguardcyber.com/services#cybersecurity): 24/7 threat detection and response backed by a dedicated SOC partner, MFA enforcement, email security, phishing protection, and incident response.
+- [Compliance Alignment](https://www.crossguardcyber.com/services#compliance): Gap assessments and ongoing alignment against HIPAA, CMMC, and PCI-DSS, policy documentation, cyber-insurance application support, and audit preparation.
+- [Business VoIP](https://www.crossguardcyber.com/services#voip): Fully managed VoIP phone systems with HD calling, mobile/desktop apps, auto-attendants, and call routing.
+- [vCISO & Security Strategy](https://www.crossguardcyber.com/services#vciso): Virtual Chief Information Security Officer providing quarterly risk roadmaps, executive/board-level reporting, and incident response planning.
+- [Cloud & Backup](https://www.crossguardcyber.com/services#cloud): Cloud migration and management, automated backup, disaster recovery, and ransomware-resilient backup architecture.
+
+## Pricing Tiers
+
+- Guard: Foundational per-user monthly plan — 24/7 monitoring, managed EDR, M365 identity/access management, patching, and MFA enforcement.
+- Fortify (most popular for 10–50 user businesses): Everything in Guard plus security hardening, device/user risk monitoring, and bi-annual security reports.
+- Command (custom pricing): Everything in Fortify plus full compliance alignment, executive reporting, vCISO-level guidance, and priority incident response.
+
+## Company
+
+- [About](https://www.crossguardcyber.com/about): Company background, founders, and core values (Integrity, Sustainability, Customer-Centric).
+- [Free IT Assessment](https://www.crossguardcyber.com/assessment): No-obligation IT risk and security assessment.
+- [Contact](https://www.crossguardcyber.com/contact): Contact form and business details.
+
+## Founders
+
+- Spencer Heath — Co-Founder & Chief Technology Officer. [Profile](https://www.crossguardcyber.com/about#spencer-heath)
+- Alec Swartz — CEO, Founding Partner. [Profile](https://www.crossguardcyber.com/about#alec-swartz)
+
+## FAQ
+
+- Q: How is Crossguard Cyber different from a typical IT company? A: Most IT companies focus on keeping the lights on. Crossguard is security-first: every plan includes managed EDR with 24/7 SOC monitoring, not just help desk support. IT and cybersecurity are managed together, by one team, so nothing falls through the cracks.
+- Q: We're a small business — is managed IT even worth it for us? A: Small businesses are the most targeted, least protected segment for cyberattacks. The Guard tier is built specifically for SMBs that need real protection without enterprise pricing or long-term contracts.
+- Q: What happens during the free IT assessment? A: Crossguard reviews your current infrastructure, security posture, and risk exposure, then walks you through a clear, jargon-free report showing what's working, what's exposed, and what it would take to fix it — no obligation.
+- Q: Can you work alongside our existing IT staff? A: Yes. If you have an internal IT person or team, Crossguard acts as a force multiplier — handling 24/7 monitoring, security operations, and compliance so your internal team can focus on strategic projects instead of tickets.
+- Q: Do you support businesses that aren't local to you? A: Yes, the majority of the stack is remote-first: monitoring, patching, help desk, and security operations are all delivered remotely, with on-site visits available when needed.
+
+## Resources (Blog)
+
+- [5 Signs Your Business Needs a Managed IT Provider](https://www.crossguardcyber.com/resources/5-signs-your-business-needs-managed-it): How to recognize when reactive, break-fix IT support has been outgrown.
+- [HIPAA, CMMC, PCI-DSS: A Plain-English Guide to IT Compliance](https://www.crossguardcyber.com/resources/plain-english-guide-to-it-compliance): The shared fundamentals behind major compliance frameworks.
+- [What SMBs Get Wrong About Cybersecurity (And How to Fix It)](https://www.crossguardcyber.com/resources/what-smbs-get-wrong-about-cybersecurity): Common security mistakes small businesses make and what actually reduces risk.
+- [Does HIPAA Apply to Your Veterinary Practice?](https://www.crossguardcyber.com/resources/does-hipaa-apply-to-veterinary-practices): What regulations actually govern veterinary client data.
+- [Cornerstone vs ezyVet vs Avimark: Client Data Security](https://www.crossguardcyber.com/resources/cornerstone-vs-ezyvet-vs-avimark-client-data-security): Comparing data security and DEA logging requirements across veterinary practice management software.
+- [Does Your Firm Need ITAR Compliance?](https://www.crossguardcyber.com/resources/does-your-engineering-firm-need-itar-compliance): Who ITAR applies to and why Hampton Roads engineering firms are exposed.
+- [The IT Vendor Scorecard for Landscaping Companies](https://www.crossguardcyber.com/resources/it-vendor-scorecard-landscaping-companies): 12 questions to ask an IT vendor before signing, based on CISA guidance.
+- [Procore vs Buildertrend: Security and Compliance Comparison](https://www.crossguardcyber.com/resources/procore-vs-buildertrend-security-compliance-contractors): Comparing data access and certifications between construction project management platforms.
+
+## Optional
+
+- [Privacy Policy](https://www.crossguardcyber.com/privacy)
+- [Terms of Service](https://www.crossguardcyber.com/terms)
