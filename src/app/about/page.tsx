@@ -98,7 +98,7 @@ export default function AboutPage() {
                     <span className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 text-primary transition-transform duration-200 group-hover:scale-110">
                       <UserRound className="h-10 w-10" aria-hidden="true" />
                     </span>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground/70">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground/90">
                       Photo coming soon
                     </p>
                   </div>

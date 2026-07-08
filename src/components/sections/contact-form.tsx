@@ -223,7 +223,7 @@ export default function ContactForm() {
         </Button>
 
         {RECAPTCHA_SITE_KEY && (
-          <p className="text-center text-xs text-muted-foreground/70">
+          <p className="text-center text-xs text-muted-foreground/90">
             This site is protected by reCAPTCHA and the Google{" "}
             <a
               href="https://policies.google.com/privacy"

@@ -75,7 +75,7 @@ export default function HomePage() {
       {/* Partner logos */}
       <section className="border-b border-border py-12">
         <Container>
-          <p className="text-center text-xs font-semibold uppercase tracking-wider text-muted-foreground/60">
+          <p className="text-center text-xs font-semibold uppercase tracking-wider text-muted-foreground/90">
             Built on industry-leading technology
           </p>
           <div className="mt-6">

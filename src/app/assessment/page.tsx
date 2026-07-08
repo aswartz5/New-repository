@@ -108,7 +108,7 @@ export default function AssessmentPage() {
             {STEPS.map((step, index) => (
               <Reveal key={step.title} delay={index * 100}>
                 <div className="group relative rounded-2xl border border-border-strong bg-card p-7 transition-all duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-[0_20px_50px_-20px_rgba(34,211,238,0.3)]">
-                  <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground/70">
+                  <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground/90">
                     Step {index + 1}
                   </span>
                   <span className="mt-4 flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary transition-transform duration-200 group-hover:scale-110">

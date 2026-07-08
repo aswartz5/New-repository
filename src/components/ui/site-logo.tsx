@@ -7,6 +7,8 @@ export default function SiteLogo({ className }: { className?: string }) {
     <img
       src="/images/logo/Crossguard_Logo.svg"
       alt={SITE_NAME}
+      width={132}
+      height={36}
       className={cn("h-9 w-auto", className)}
     />
   );
