@@ -40,6 +40,7 @@ Crossguard Cyber serves SMBs across Virginia, North Carolina, South Carolina, Ma
 
 ## Resources (Blog)
 
+- [Veterinary Practice Ransomware Response: What to Do First](https://www.crossguardcyber.com/resources/veterinary-practice-ransomware-response): The first-24-hours containment and notification steps for a vet clinic hit by ransomware, plus prevention controls.
 - [Cyber Insurance Requirements for Small Business in 2026](https://www.crossguardcyber.com/resources/cyber-insurance-requirements-small-business-2026): What underwriters now verify before renewing a policy, and why evidence-based underwriting replaced questionnaire-based underwriting.
 - [5 Signs Your Business Needs a Managed IT Provider](https://www.crossguardcyber.com/resources/5-signs-your-business-needs-managed-it): How to recognize when reactive, break-fix IT support has been outgrown.
 - [HIPAA, CMMC, PCI-DSS: A Plain-English Guide to IT Compliance](https://www.crossguardcyber.com/resources/plain-english-guide-to-it-compliance): The shared fundamentals behind major compliance frameworks.
