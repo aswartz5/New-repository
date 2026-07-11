@@ -7,7 +7,17 @@ import { ICON_MAP } from "@/components/ui/icon-map";
 import { SERVICES, type Service } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-function ZigzagRow({ service, reversed }: { service: Service; reversed: boolean }) {
+function ZigzagRow({
+  service,
+  reversed,
+  isActive,
+  isCurrent,
+}: {
+  service: Service;
+  reversed: boolean;
+  isActive: boolean;
+  isCurrent: boolean;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const Icon = ICON_MAP[service.icon];
@@ -34,8 +44,40 @@ function ZigzagRow({ service, reversed }: { service: Service; reversed: boolean 
     <div
       ref={ref}
       id={service.slug}
-      className="scroll-mt-24 grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16"
+      className="relative scroll-mt-24 grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16"
     >
+      {/* Branch connector from the center spine to this row's icon panel */}
+      <span
+        className={cn(
+          "pointer-events-none absolute top-1/2 hidden h-px -translate-y-1/2 transition-all duration-700 ease-out lg:block",
+          reversed ? "left-1/2 w-10 origin-left" : "right-1/2 w-10 origin-right",
+          visible ? "scale-x-100" : "scale-x-0",
+          isActive ? "bg-primary shadow-[0_0_8px_1px_rgba(34,211,238,0.6)]" : "bg-border-strong"
+        )}
+        aria-hidden="true"
+      />
+
+      {/* Node where the branch meets the spine */}
+      <span
+        className={cn(
+          "pointer-events-none absolute left-1/2 top-1/2 z-10 hidden -translate-x-1/2 -translate-y-1/2 items-center justify-center transition-all duration-500 lg:flex",
+          visible ? "scale-100 opacity-100" : "scale-0 opacity-0"
+        )}
+        aria-hidden="true"
+      >
+        {isCurrent && (
+          <span className="absolute h-3 w-3 animate-ping rounded-full bg-primary/70" />
+        )}
+        <span
+          className={cn(
+            "relative h-3 w-3 rounded-full border-2 transition-colors duration-300",
+            isActive
+              ? "border-primary bg-primary shadow-[0_0_10px_3px_rgba(34,211,238,0.75)]"
+              : "border-border-strong bg-card"
+          )}
+        />
+      </span>
+
       <div
         className={cn(
           "transition-all duration-700 ease-out",
@@ -97,10 +139,73 @@ function ZigzagRow({ service, reversed }: { service: Service; reversed: boolean 
 }
 
 export default function ServicesZigzag() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const lineRef = useRef<HTMLDivElement>(null);
+  const [progress, setProgress] = useState(0);
+  const stepCount = SERVICES.length;
+
+  useEffect(() => {
+    const container = containerRef.current;
+    const line = lineRef.current;
+    if (!container || !line) return;
+
+    let raf = 0;
+
+    const update = () => {
+      const rect = container.getBoundingClientRect();
+      const viewportH = window.innerHeight;
+      const start = viewportH * 0.85;
+      const end = viewportH * 0.4;
+      const total = rect.height + (start - end);
+      const traveled = start - rect.top;
+      const next = Math.min(1, Math.max(0, traveled / total));
+      line.style.transform = `scaleY(${next})`;
+      setProgress(next);
+    };
+
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  let currentIndex = -1;
+  SERVICES.forEach((_, index) => {
+    const nodeThreshold = index / Math.max(1, stepCount - 1);
+    if (progress >= nodeThreshold - 0.02) currentIndex = index;
+  });
+
   return (
-    <div className="space-y-20 sm:space-y-28">
+    <div ref={containerRef} className="relative space-y-20 sm:space-y-28">
+      <div
+        className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-px -translate-x-1/2 lg:block"
+        aria-hidden="true"
+      >
+        <div className="absolute inset-0 bg-border-strong" />
+        <div
+          ref={lineRef}
+          className="absolute inset-x-0 top-0 h-full origin-top bg-primary shadow-[0_0_12px_2px_rgba(34,211,238,0.6)]"
+          style={{ transform: "scaleY(0)" }}
+        />
+      </div>
+
       {SERVICES.map((service, index) => (
-        <ZigzagRow key={service.slug} service={service} reversed={index % 2 === 1} />
+        <ZigzagRow
+          key={service.slug}
+          service={service}
+          reversed={index % 2 === 1}
+          isActive={index <= currentIndex}
+          isCurrent={index === currentIndex}
+        />
       ))}
     </div>
   );
