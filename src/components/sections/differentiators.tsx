@@ -10,8 +10,8 @@ export default function Differentiators() {
         return (
           <Reveal key={item.title} delay={index * 80}>
             <div className="group flex gap-4">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform duration-200 group-hover:scale-110">
-                <Icon className="h-6 w-6" aria-hidden="true" />
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-transform duration-200 group-hover:scale-110">
+                <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
                 <h3 className="text-base font-semibold text-foreground">{item.title}</h3>

@@ -20,10 +20,10 @@ export default function PricingTiers({
             <div
               id={tier.name.toLowerCase()}
               className={cn(
-                "relative flex h-full scroll-mt-24 flex-col rounded-2xl border bg-card p-8 transition-all duration-200 hover:scale-[1.02] hover:shadow-[0_20px_50px_-20px_rgba(34,211,238,0.3)]",
+                "relative flex h-full scroll-mt-24 flex-col rounded-2xl border bg-card p-8 transition-all duration-200 hover:shadow-[0_20px_50px_-20px_rgba(34,211,238,0.3)]",
                 tier.featured
-                  ? "border-primary shadow-[0_0_0_1px_var(--color-primary),0_20px_60px_-20px_rgba(34,211,238,0.35)] lg:-translate-y-3"
-                  : "border-border-strong hover:border-primary"
+                  ? "border-primary shadow-[0_0_0_1px_var(--color-primary),0_20px_60px_-20px_rgba(34,211,238,0.35)] lg:-translate-y-3 hover:-translate-y-1 lg:hover:-translate-y-4"
+                  : "border-border-strong hover:border-primary hover:-translate-y-1"
               )}
             >
               {tier.featured && (

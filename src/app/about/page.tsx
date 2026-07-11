@@ -144,7 +144,7 @@ export default function AboutPage() {
             {VALUES.map((value, index) => (
               <Reveal key={value.title} delay={index * 90}>
                 <div className="group rounded-2xl border border-border-strong bg-card p-7 transition-all duration-200 hover:-translate-y-1 hover:border-primary hover:shadow-[0_20px_50px_-20px_rgba(34,211,238,0.3)]">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary transition-transform duration-200 group-hover:scale-110">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-transform duration-200 group-hover:scale-110">
                     <value.icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <h3 className="mt-5 text-lg font-semibold text-foreground">{value.title}</h3>

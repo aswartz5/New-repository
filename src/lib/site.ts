@@ -39,7 +39,6 @@ export const NAV_LINKS = [
   { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
   { href: "/resources", label: "Resources" },
-  { href: "/assessment", label: "Free Assessment" },
 ];
 
 export const FOOTER_SERVICE_LINKS = [
