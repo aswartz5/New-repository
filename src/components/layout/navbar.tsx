@@ -35,21 +35,25 @@ export default function Navbar() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
+    <header className="sticky top-0 z-50 bg-background/85 backdrop-blur-md">
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"
+        aria-hidden="true"
+      />
       <Container>
         <nav className="flex h-18 items-center justify-between py-4" aria-label="Primary">
           <Link href="/" className="flex items-center" aria-label={SITE_NAME}>
             <SiteLogo />
           </Link>
 
-          <div className="hidden items-center gap-8 lg:flex">
+          <div className="hidden items-center gap-1 rounded-full border border-border-strong bg-card/40 p-1.5 lg:flex">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "text-sm font-medium text-muted-foreground transition-colors hover:text-foreground",
-                  pathname === link.href && "text-foreground"
+                  "rounded-full px-4 py-1.5 text-sm font-medium transition-colors hover:bg-card hover:text-foreground",
+                  pathname === link.href ? "bg-card text-foreground" : "text-muted-foreground"
                 )}
               >
                 {link.label}
