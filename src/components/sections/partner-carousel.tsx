@@ -49,7 +49,7 @@ function LogoRow({ ariaHidden }: { ariaHidden?: boolean }) {
           alt={partner.name}
           width={partner.width}
           height={partner.height}
-          className="h-7 w-auto shrink-0 object-contain opacity-45 grayscale brightness-0 invert transition-opacity duration-300 hover:opacity-80 sm:h-8"
+          className="h-7 w-auto shrink-0 object-contain opacity-65 grayscale brightness-0 invert transition-opacity duration-300 hover:opacity-90 sm:h-8"
         />
       ))}
     </div>

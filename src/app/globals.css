@@ -8,6 +8,7 @@
   --card-foreground: #f1f5f9;
   --border: rgba(148, 163, 184, 0.14);
   --border-strong: rgba(148, 163, 184, 0.28);
+  --border-input: #64748b;
   --muted: #0f1729;
   --muted-foreground: #94a3b8;
   --primary: #22d3ee;
@@ -29,6 +30,7 @@
   --color-card-foreground: var(--card-foreground);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
+  --color-border-input: var(--border-input);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-primary: var(--primary);
@@ -76,8 +78,10 @@ body {
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
-* {
-  border-color: var(--border);
+@layer base {
+  * {
+    border-color: var(--border);
+  }
 }
 
 ::selection {

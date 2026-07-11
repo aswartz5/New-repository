@@ -25,6 +25,15 @@ export default function Navbar() {
     };
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return;
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpen(false);
+    }
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
+
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
       <Container>
@@ -59,7 +68,7 @@ export default function Navbar() {
 
           <button
             type="button"
-            className="inline-flex items-center justify-center rounded-md p-2 text-foreground lg:hidden cursor-pointer"
+            className="inline-flex items-center justify-center rounded-md p-2.5 text-foreground lg:hidden cursor-pointer"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-nav"
@@ -72,6 +81,7 @@ export default function Navbar() {
 
       <div
         id="mobile-nav"
+        inert={!open}
         className={cn(
           "overflow-hidden border-t border-border bg-background transition-[max-height] duration-300 ease-out lg:hidden",
           open ? "max-h-[28rem]" : "max-h-0 border-t-0"

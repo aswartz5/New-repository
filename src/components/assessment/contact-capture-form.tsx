@@ -6,7 +6,7 @@ import Button from "@/components/ui/button";
 import { EMPLOYEE_COUNT_OPTIONS, type ContactInfo } from "@/lib/quiz";
 
 const inputClass =
-  "w-full rounded-lg border border-border-strong bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none";
+  "w-full rounded-lg border border-border-input bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary";
 
 const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
 
@@ -33,8 +33,10 @@ export default function ContactCaptureForm({
   submitting?: boolean;
 }) {
   const formId = useId();
+  const errorId = `${formId}-form-error`;
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [invalidFields, setInvalidFields] = useState<string[]>([]);
   const [verifying, setVerifying] = useState(false);
   const renderedAt = useRef(Date.now());
 
@@ -68,14 +70,20 @@ export default function ContactCaptureForm({
       employeeCount: String(form.get("employeeCount") ?? ""),
     };
 
-    if (!info.firstName || !info.email) {
+    const missing: string[] = [];
+    if (!info.firstName) missing.push("firstName");
+    if (!info.email) missing.push("email");
+    if (missing.length > 0) {
+      setInvalidFields(missing);
       setError("Please enter your name and email to see your results.");
       return;
     }
     if (!consent) {
+      setInvalidFields(["consent"]);
       setError("Please confirm you agree to be contacted so we can send your report.");
       return;
     }
+    setInvalidFields([]);
     setError(null);
 
     setVerifying(true);
@@ -103,7 +111,7 @@ export default function ContactCaptureForm({
         Enter your info to unlock your full report and personalized recommendations.
       </p>
 
-      <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
+      <form className="mt-6 space-y-4" onSubmit={handleSubmit} noValidate>
         <div className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
           <label htmlFor={`${formId}-company_site`}>Company Site</label>
           <input
@@ -114,6 +122,10 @@ export default function ContactCaptureForm({
             autoComplete="off"
           />
         </div>
+
+        <p className="text-xs text-muted-foreground">
+          Fields marked <span className="text-primary">*</span> are required.
+        </p>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
@@ -126,6 +138,8 @@ export default function ContactCaptureForm({
               type="text"
               autoComplete="given-name"
               required
+              aria-invalid={invalidFields.includes("firstName")}
+              aria-describedby={invalidFields.includes("firstName") ? errorId : undefined}
               className={`mt-1.5 ${inputClass}`}
               placeholder="Jane"
             />
@@ -155,6 +169,8 @@ export default function ContactCaptureForm({
             type="email"
             autoComplete="email"
             required
+            aria-invalid={invalidFields.includes("email")}
+            aria-describedby={invalidFields.includes("email") ? errorId : undefined}
             className={`mt-1.5 ${inputClass}`}
             placeholder="jane@yourcompany.com"
           />
@@ -212,13 +228,19 @@ export default function ContactCaptureForm({
             type="checkbox"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
-            className="mt-0.5 h-4 w-4 shrink-0 rounded border-border-strong bg-background accent-primary"
+            aria-invalid={invalidFields.includes("consent")}
+            aria-describedby={invalidFields.includes("consent") ? errorId : undefined}
+            className="mt-0.5 h-4 w-4 shrink-0 rounded border-border-input bg-background accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           />
           By submitting, you agree to be contacted by Crossguard Cyber via phone, email, or text
           regarding your results.
         </label>
 
-        {error && <p className="text-sm font-medium text-destructive">{error}</p>}
+        {error && (
+          <p id={errorId} role="alert" className="text-sm font-medium text-destructive">
+            {error}
+          </p>
+        )}
 
         <Button
           type="submit"

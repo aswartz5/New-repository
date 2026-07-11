@@ -39,6 +39,7 @@ export default function FAQAccordion({ items }: { items: FAQ[] }) {
               id={panelId}
               role="region"
               aria-labelledby={buttonId}
+              aria-hidden={!isOpen}
               className={cn(
                 "grid overflow-hidden transition-all duration-300 ease-out",
                 isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
