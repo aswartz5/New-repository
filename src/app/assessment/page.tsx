@@ -42,7 +42,7 @@ const CHECKLIST = [
   "Backup integrity and disaster recovery readiness",
   "Patch management and update cadence",
   "Email security and phishing exposure",
-  "Compliance alignment (HIPAA, CMMC, PCI-DSS)",
+  "Compliance alignment (HIPAA, PCI-DSS)",
 ];
 
 export default function AssessmentPage() {

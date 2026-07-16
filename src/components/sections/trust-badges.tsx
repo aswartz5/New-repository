@@ -2,7 +2,7 @@ import { ShieldCheck, BadgeCheck, Lock, Server } from "lucide-react";
 
 const BADGES = [
   { label: "24/7 SOC-Backed EDR", icon: ShieldCheck },
-  { label: "HIPAA & CMMC Aligned", icon: BadgeCheck },
+  { label: "HIPAA Aligned", icon: BadgeCheck },
   { label: "Cyber-Insurance Ready", icon: Lock },
   { label: "99.9% Uptime SLA", icon: Server },
 ];

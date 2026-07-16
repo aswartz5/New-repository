@@ -31,7 +31,7 @@ export const PRICING_COMPARISON: PricingComparisonRow[] = [
   { feature: "Bi-Annual Security Reports", guard: false, fortify: true, command: true },
   { feature: "Higher Priority Response Times", guard: false, fortify: true, command: true },
   {
-    feature: "Compliance Alignment (HIPAA, CMMC, PCI-DSS)",
+    feature: "Compliance Alignment (HIPAA, PCI-DSS)",
     guard: false,
     fortify: false,
     command: true,
@@ -101,7 +101,7 @@ export const TIERS: Tier[] = [
       "Complete cybersecurity oversight and strategic IT management for organizations that require the highest level of protection, compliance, and operational confidence.",
     features: [
       "Everything in Fortify",
-      "Compliance Alignment (HIPAA, CMMC, PCI-DSS)",
+      "Compliance Alignment (HIPAA, PCI-DSS)",
       "Executive Security Reporting & Risk Insights",
       "vCISO-Level Guidance & Security Strategy",
       "Priority Incident Response",
@@ -163,13 +163,13 @@ export const SERVICES: Service[] = [
     slug: "compliance",
     name: "Compliance Alignment",
     shortDescription:
-      "HIPAA, CMMC, PCI-DSS, and cyber-insurance readiness — without the guesswork.",
+      "HIPAA, PCI-DSS, and cyber-insurance readiness — without the guesswork.",
     definition:
-      "Compliance alignment is the process of mapping your IT environment and security policies to the specific requirements of frameworks like HIPAA, CMMC, or PCI-DSS.",
+      "Compliance alignment is the process of mapping your IT environment and security policies to the specific requirements of frameworks like HIPAA or PCI-DSS.",
     description:
       "Regulators and cyber-insurance carriers expect documented controls. We map your environment to the frameworks that matter to your industry and keep you audit-ready year-round.",
     bullets: [
-      "Gap assessments against HIPAA, CMMC, PCI-DSS",
+      "Gap assessments against HIPAA, PCI-DSS",
       "Policy and documentation development",
       "Cyber-insurance application support",
       "Audit preparation and evidence collection",
@@ -346,7 +346,7 @@ export const DIFFERENTIATORS = [
   {
     title: "Compliance without the consultants",
     description:
-      "HIPAA, CMMC, and PCI-DSS alignment is built into how we manage your environment — not a separate, expensive engagement.",
+      "HIPAA and PCI-DSS alignment is built into how we manage your environment — not a separate, expensive engagement.",
     icon: "lock",
   },
   {

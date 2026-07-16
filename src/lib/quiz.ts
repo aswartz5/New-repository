@@ -149,7 +149,7 @@ export const QUESTIONS: Question[] = [
   {
     id: "compliance_assessment",
     category: "Compliance & Documentation",
-    text: "If you handle sensitive data (health, financial, government), have you completed a compliance-specific risk assessment (HIPAA, CMMC, PCI-DSS)?",
+    text: "If you handle sensitive data (health, financial, government), have you completed a compliance-specific risk assessment (HIPAA, PCI-DSS)?",
     whyItMatters:
       "Compliance frameworks exist because sensitive data carries real regulatory and financial risk if mishandled — an assessment shows you exactly where you stand.",
     weight: 7,

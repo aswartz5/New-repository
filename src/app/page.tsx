@@ -6,6 +6,7 @@ import Button from "@/components/ui/button";
 import SectionHeading from "@/components/ui/section-heading";
 import Reveal from "@/components/ui/reveal";
 import CTASection from "@/components/sections/cta-section";
+import TypewriterText from "@/components/ui/typewriter-text";
 import PricingTiers from "@/components/sections/pricing-tiers";
 import StatsBar from "@/components/sections/stats-bar";
 import CoreValuesTimeline from "@/components/sections/core-values-timeline";
@@ -33,36 +34,90 @@ export default function HomePage() {
       {/* Hero */}
       <section className="bg-glow relative overflow-hidden border-b border-border">
         <CircuitBackground />
+
         <Container className="relative py-20 sm:py-28">
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center rounded-full border border-border-strong bg-card px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
-              Managed IT &amp; Cybersecurity
-            </span>
-            <h1 className="text-balance mt-6 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-              Managed IT and cybersecurity, built for SMBs
-            </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-balance text-lg leading-relaxed text-muted-foreground">
-              Crossguard Cyber keeps your business running and protected — 24/7 monitoring,
-              managed EDR backed by a real SOC, and IT support that actually picks up the phone.
-              No jargon. No long-term lock-in on our core plans.
-            </p>
-            <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Button
-                href="/assessment"
-                variant="primary"
-                size="lg"
-                icon={<ClipboardCheck className="h-5 w-5" aria-hidden="true" />}
-              >
-                Get Your Free IT Assessment
-              </Button>
-              <Button
-                href="/contact"
-                variant="outline"
-                size="lg"
-                icon={<PhoneCall className="h-5 w-5" aria-hidden="true" />}
-              >
-                Contact Us
-              </Button>
+          <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1fr_400px] lg:gap-16">
+
+            {/* Left — copy */}
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-card px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
+                <span className="relative flex h-2 w-2" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-50" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+                </span>
+                Managed IT &amp; Cybersecurity for SMBs
+              </span>
+
+              <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl">
+                Your business deserves
+                <span className="block min-h-[1.2em] italic text-primary whitespace-nowrap overflow-hidden">
+                  <TypewriterText />
+                </span>
+              </h1>
+
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+                IT support that actually responds, security that runs around the clock, and a team that speaks plain English — not ticket numbers. One monthly rate, no long-term lock-in.
+              </p>
+
+              <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+                <Button
+                  href="/assessment"
+                  variant="primary"
+                  size="lg"
+                  icon={<ClipboardCheck className="h-5 w-5" aria-hidden="true" />}
+                >
+                  Get Your Free Assessment
+                </Button>
+                <Button
+                  href="/contact"
+                  variant="outline"
+                  size="lg"
+                  icon={<PhoneCall className="h-5 w-5" aria-hidden="true" />}
+                >
+                  Talk to a Real Person
+                </Button>
+              </div>
+
+              {/* Social proof strip */}
+              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border pt-8">
+                <div className="flex items-center gap-2">
+                  <div className="flex gap-0.5" aria-label="5 out of 5 stars">
+                    {[...Array(5)].map((_, i) => (
+                      <svg key={i} className="h-4 w-4 fill-amber-400" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                      </svg>
+                    ))}
+                  </div>
+                  <span className="text-sm font-semibold text-foreground">5.0 rated</span>
+                </div>
+                <div className="h-4 w-px bg-border" aria-hidden="true" />
+                <span className="text-sm text-muted-foreground">Trusted by SMBs across Virginia, NC, SC &amp; beyond</span>
+              </div>
+            </div>
+
+            {/* Right — client testimonial + outcomes */}
+            <div className="flex flex-col gap-4">
+
+              {/* Outcome items */}
+              <div className="rounded-2xl border border-border-strong bg-card p-5 space-y-4">
+                {[
+                  { heading: "A dedicated team in your corner", body: "One team that knows your business, responds fast, and speaks plain English — every time." },
+                  { heading: "Your data stays protected", body: "24/7 monitoring and managed security — without the enterprise price tag." },
+                  { heading: "Flat rate, no surprises", body: "Per-user pricing that scales with you. No long-term contracts required." },
+                ].map(({ heading, body }) => (
+                  <div key={heading} className="flex items-start gap-3">
+                    <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/15">
+                      <svg className="h-3 w-3 text-primary" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                        <path d="M2 6l3 3 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-foreground">{heading}</p>
+                      <p className="text-xs leading-relaxed text-muted-foreground mt-0.5">{body}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
