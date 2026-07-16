@@ -86,7 +86,7 @@ export default async function CityPage({ params }: Props) {
     "@type": "LocalBusiness",
     name: SITE_NAME,
     url: SITE_URL,
-    telephone: BUSINESS.phone,
+    telephone: BUSINESS.phoneDisplay,
     email: BUSINESS.email,
     areaServed: [
       {
