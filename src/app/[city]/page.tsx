@@ -164,7 +164,7 @@ export default async function CityPage({ params }: Props) {
 
             <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border pt-8">
               <div className="flex items-center gap-2">
-                <div className="flex gap-0.5" aria-label="5 out of 5 stars">
+                <div className="flex gap-0.5" role="img" aria-label="5 out of 5 stars">
                   {[...Array(5)].map((_, i) => (
                     <svg
                       key={i}
