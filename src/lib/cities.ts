@@ -33,7 +33,7 @@ export const CITIES: CityData[] = [
     intro:
       "Virginia Beach businesses face the same cyber threats as Fortune 500 companies — without the in-house IT department to fight back. Crossguard Cyber delivers managed IT support and SOC-backed cybersecurity built for the size and budget of Virginia Beach SMBs, from the Oceanfront to Kempsville and everywhere in between.",
     localContext:
-      "From hospitality and tourism businesses along the boardwalk to professional services firms in Town Center, Virginia Beach runs on technology that has to work. With one of the highest concentrations of small businesses in Hampton Roads, and proximity to multiple military installations, the region is a high-priority target for ransomware and phishing attacks — and most SMBs are underprepared. We serve businesses across all Virginia Beach neighborhoods including Oceanfront, Town Center, Hilltop, Kempsville, Princess Anne, and Great Neck.",
+      "From hospitality and tourism businesses along the boardwalk to professional services firms in Town Center, Virginia Beach runs on technology that has to work. With one of the highest concentrations of small businesses in Hampton Roads, the region is a high-priority target for ransomware and phishing attacks — and most SMBs are underprepared. We serve businesses across all Virginia Beach neighborhoods including Oceanfront, Town Center, Hilltop, Kempsville, Princess Anne, and Great Neck.",
     industries: [
       "Hospitality & Tourism",
       "Real Estate & Property Management",
@@ -84,16 +84,16 @@ export const CITIES: CityData[] = [
     heroSub:
       "Protecting Norfolk's small businesses with enterprise-grade IT and cybersecurity — at a price that actually makes sense.",
     intro:
-      "Norfolk is home to one of the world's largest naval bases, a thriving healthcare sector, and thousands of small businesses that power Hampton Roads' economy. Crossguard Cyber provides managed IT support and cybersecurity designed for the real threats facing Norfolk SMBs — from ransomware targeting healthcare practices to phishing attacks on law firms and professional services.",
+      "Norfolk is home to a thriving healthcare sector, a strong legal and professional services community, and thousands of small businesses that power Hampton Roads' economy. Crossguard Cyber provides managed IT support and cybersecurity designed for the real threats facing Norfolk SMBs — from ransomware targeting healthcare practices to phishing attacks on law firms and professional services.",
     localContext:
-      "Businesses near Naval Station Norfolk, Ghent, Downtown, and the medical corridor along Colley Avenue operate in one of the most targeted cyber environments in the country. Defense contractors, medical practices, and law firms are prime ransomware targets. We understand the compliance requirements — HIPAA, cyber-insurance readiness — that Norfolk businesses face daily. We serve clients throughout Norfolk including Downtown, Ghent, Ghent Square, Ocean View, Norview, Park Place, and Wards Corner.",
+      "Businesses in Ghent, Downtown, and the medical corridor along Colley Avenue operate in one of the most targeted cyber environments in the country. Medical practices, law firms, and professional services firms are prime ransomware targets. We understand the compliance requirements — HIPAA, cyber-insurance readiness — that Norfolk businesses face daily. We serve clients throughout Norfolk including Downtown, Ghent, Ghent Square, Ocean View, Norview, Park Place, and Wards Corner.",
     industries: [
       "Healthcare & Medical Practices",
       "Legal & Professional Services",
-      "Defense & Government Contractors",
       "Finance & Accounting",
       "Nonprofit Organizations",
       "Retail & Small Business",
+      "Education & Universities",
     ],
     nearbyAreas: ["Virginia Beach", "Portsmouth", "Chesapeake", "Suffolk"],
     faqs: [
@@ -106,11 +106,6 @@ export const CITIES: CityData[] = [
         question: "Can you help our Norfolk medical practice with HIPAA compliance?",
         answer:
           "Yes. We provide HIPAA-aligned IT management for medical practices, dental offices, and healthcare organizations in Norfolk. This includes encrypted data handling, access controls, audit logging, business associate agreements, and security risk assessments required under HIPAA.",
-      },
-      {
-        question: "Do you work with defense contractors and government-adjacent businesses in Norfolk?",
-        answer:
-          "Yes. We work with defense contractors, subcontractors, and government-adjacent businesses throughout Norfolk. We provide managed IT and 24/7 SOC-backed security monitoring to keep sensitive systems protected and operations running without interruption.",
       },
       {
         question: "What is your response time for IT emergencies in Norfolk?",
@@ -180,16 +175,16 @@ export const CITIES: CityData[] = [
     heroSub:
       "From Denbigh to downtown — managed IT and security built for the businesses that keep Newport News moving.",
     intro:
-      "Newport News has a unique business environment shaped by shipbuilding, defense contracting, and a growing professional services sector. Whether you're a subcontractor supporting Newport News Shipbuilding, a healthcare practice near CHKD, or a retail business in Denbigh, Crossguard Cyber delivers the managed IT and cybersecurity your operation requires — without enterprise pricing.",
+      "Newport News has a unique business environment shaped by a strong healthcare sector, established maritime industries, and a growing professional services community. Whether you're a healthcare practice near CHKD, a maritime-adjacent business, or a retailer in Denbigh, Crossguard Cyber delivers the managed IT and cybersecurity your operation requires — without enterprise pricing.",
     localContext:
-      "Newport News businesses face heightened cybersecurity requirements, particularly those in the defense and maritime supply chain. Healthcare and professional services firms in the City Center area face constant phishing and ransomware threats. We serve clients throughout Newport News including Denbigh, City Center, Hilton, Oyster Point, Port Warwick, and Beachmont.",
+      "Newport News businesses face real cybersecurity threats — healthcare and professional services firms in City Center, maritime-adjacent businesses near the waterfront, and retailers throughout Denbigh all face constant phishing and ransomware campaigns. We serve clients throughout Newport News including Denbigh, City Center, Hilton, Oyster Point, Port Warwick, and Beachmont.",
     industries: [
-      "Defense Contractors & Subcontractors",
-      "Shipbuilding & Maritime",
       "Healthcare & Medical",
       "Professional Services",
+      "Transportation & Logistics",
       "Retail & Small Business",
       "Education & Nonprofits",
+      "Finance & Accounting",
     ],
     nearbyAreas: ["Hampton", "Poquoson", "Williamsburg", "York County"],
     faqs: [
@@ -199,11 +194,6 @@ export const CITIES: CityData[] = [
           "Yes. Crossguard Cyber provides managed IT support and cybersecurity for businesses throughout Newport News, including Denbigh, City Center, Oyster Point, Hilton, and surrounding areas. Both remote and on-site support are available.",
       },
       {
-        question: "Do you support defense and maritime businesses in Newport News?",
-        answer:
-          "Yes. We provide managed IT and 24/7 SOC-backed security for defense contractors, shipbuilding-adjacent businesses, and maritime firms in Newport News. We keep your systems monitored, your data protected, and your operations running.",
-      },
-      {
         question: "Do you work with healthcare businesses near CHKD and Riverside in Newport News?",
         answer:
           "Yes. We provide HIPAA-aligned managed IT for medical practices, specialty clinics, and healthcare-adjacent businesses in Newport News. This includes secure device management, encrypted communications, access control, and required security risk assessments.",
@@ -211,7 +201,7 @@ export const CITIES: CityData[] = [
       {
         question: "What makes Crossguard different from other IT companies serving Newport News?",
         answer:
-          "We're security-first — every plan includes managed EDR with 24/7 SOC monitoring, not just help desk support. We also understand the specific compliance requirements facing Newport News businesses in defense and healthcare, and we speak plain English rather than IT jargon.",
+          "We're security-first — every plan includes managed EDR with 24/7 SOC monitoring, not just help desk support. We also understand the compliance requirements facing Newport News businesses in healthcare and professional services, and we speak plain English rather than IT jargon.",
       },
     ],
   },
@@ -228,16 +218,16 @@ export const CITIES: CityData[] = [
     heroSub:
       "Hampton businesses deserve IT support that shows up — and security that never clocks out.",
     intro:
-      "Hampton sits at the heart of Hampton Roads — home to Langley Air Force Base, a growing business corridor, and thousands of small businesses that need IT and cybersecurity to work without interruption. Crossguard Cyber provides managed IT support and SOC-backed protection for Hampton SMBs, with local on-site availability and a flat monthly rate that keeps your budget predictable.",
+      "Hampton sits at the heart of Hampton Roads — home to a growing business corridor, established healthcare, and thousands of small businesses that need IT and cybersecurity to work without interruption. Crossguard Cyber provides managed IT support and SOC-backed protection for Hampton SMBs, with local on-site availability and a flat monthly rate that keeps your budget predictable.",
     localContext:
-      "Hampton's business community spans defense contractors supporting Langley AFB and Fort Monroe, retail and restaurant operations on Mercury Boulevard, medical practices, and a growing professional services sector near downtown. Many Hampton businesses carry compliance obligations — HIPAA for healthcare — and most are underprotected against the phishing and ransomware campaigns targeting Virginia Peninsula businesses. We serve clients throughout Hampton including Phoebus, Fox Hill, Buckroe, Wythe, Mercury Boulevard corridor, and downtown Hampton.",
+      "Hampton's business community spans retail and restaurant operations on Mercury Boulevard, medical practices, and a growing professional services sector near downtown. Many Hampton businesses carry compliance obligations — HIPAA for healthcare — and most are underprotected against the phishing and ransomware campaigns targeting Virginia Peninsula businesses. We serve clients throughout Hampton including Phoebus, Fox Hill, Buckroe, Wythe, Mercury Boulevard corridor, and downtown Hampton.",
     industries: [
-      "Defense & Aerospace Contractors",
       "Healthcare & Medical Practices",
       "Retail & Restaurants",
       "Professional & Legal Services",
       "Nonprofits & Education",
       "Construction & Trade Services",
+      "Real Estate & Property Management",
     ],
     nearbyAreas: ["Newport News", "Poquoson", "Norfolk", "York County"],
     faqs: [
@@ -250,11 +240,6 @@ export const CITIES: CityData[] = [
         question: "What cybersecurity services do you offer Hampton small businesses?",
         answer:
           "We provide managed endpoint detection and response (EDR) with 24/7 SOC-backed monitoring, email security, multi-factor authentication, security awareness training, and HIPAA compliance alignment — all included in a single flat monthly rate.",
-      },
-      {
-        question: "Do you support Hampton businesses with ties to Langley AFB?",
-        answer:
-          "Yes. We work with defense contractors and government-adjacent businesses in Hampton, providing managed IT and 24/7 SOC-backed security monitoring to protect sensitive systems and keep operations running smoothly.",
       },
       {
         question: "How quickly can Crossguard respond to an IT outage in Hampton?",
@@ -378,10 +363,10 @@ export const CITIES: CityData[] = [
     industries: [
       "Healthcare & Medical Practices",
       "Education & Nonprofits",
-      "Defense & Government Contractors",
       "Retail & Restaurants",
       "Agriculture & Food Processing",
       "Professional Services",
+      "Construction & Contractors",
     ],
     nearbyAreas: ["Edenton", "Hertford", "Camden", "Moyock", "Currituck"],
     faqs: [
