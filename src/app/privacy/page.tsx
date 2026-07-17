@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Container from "@/components/ui/container";
+import Breadcrumb from "@/components/ui/breadcrumb";
 import LegalSection from "@/components/sections/legal-section";
 import LegalList from "@/components/sections/legal-list";
 import { SITE_NAME, SITE_URL, BUSINESS } from "@/lib/site";
@@ -22,6 +23,7 @@ export default function PrivacyPage() {
   return (
     <section className="py-20 sm:py-24">
       <Container className="max-w-3xl">
+        <Breadcrumb items={[{ label: "Privacy Policy" }]} className="mb-8" />
         <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           Privacy Policy
         </h1>

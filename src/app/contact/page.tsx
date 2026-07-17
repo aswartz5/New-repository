@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Phone, Mail, Clock, MapPin } from "lucide-react";
 import Container from "@/components/ui/container";
+import Breadcrumb from "@/components/ui/breadcrumb";
+import BreadcrumbJsonLd from "@/components/seo/breadcrumb-jsonld";
 import ContactForm from "@/components/sections/contact-form";
 import { BUSINESS } from "@/lib/site";
 
@@ -42,8 +44,11 @@ const CONTACT_ROWS = [
 
 export default function ContactPage() {
   return (
-    <section className="bg-grid bg-glow py-20 sm:py-24">
+    <>
+      <BreadcrumbJsonLd items={[{ label: "Contact", href: "/contact" }]} />
+      <section className="bg-grid bg-glow py-20 sm:py-24">
       <Container>
+        <Breadcrumb items={[{ label: "Contact" }]} className="mb-8" />
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center rounded-full border border-border-strong bg-card px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
             Contact Us
@@ -96,5 +101,6 @@ export default function ContactPage() {
         </div>
       </Container>
     </section>
+    </>
   );
 }

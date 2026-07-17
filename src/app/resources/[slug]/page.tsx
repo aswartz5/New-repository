@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Calendar, Clock, ClipboardCheck } from "lucide-react";
+import { Calendar, Clock, ClipboardCheck } from "lucide-react";
 import Container from "@/components/ui/container";
 import Button from "@/components/ui/button";
 import CTASection from "@/components/sections/cta-section";
@@ -15,6 +15,8 @@ import ShareButtons from "@/components/sections/share-buttons";
 import RelatedArticles from "@/components/sections/related-articles";
 import SectionHeading from "@/components/ui/section-heading";
 import ArticleJsonLd from "@/components/seo/article-jsonld";
+import Breadcrumb from "@/components/ui/breadcrumb";
+import BreadcrumbJsonLd from "@/components/seo/breadcrumb-jsonld";
 import { ARTICLES, getArticle, getHeadings } from "@/lib/resources";
 import { SITE_URL, AUTHORS } from "@/lib/site";
 
@@ -60,18 +62,24 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <>
       <ArticleJsonLd article={article} />
+      <BreadcrumbJsonLd
+        items={[
+          { label: "Resources", href: "/resources" },
+          { label: article.title, href: `/resources/${article.slug}` },
+        ]}
+      />
 
       <section className="bg-grid bg-glow border-b border-border">
         <Container className="max-w-3xl py-14 sm:py-16">
-          <Link
-            href="/resources"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Back to Resources
-          </Link>
+          <Breadcrumb
+            items={[
+              { label: "Resources", href: "/resources" },
+              { label: article.title },
+            ]}
+            className="mb-6"
+          />
 
-          <span className="mt-6 inline-flex w-fit items-center rounded-full border border-border-strong bg-card px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
+          <span className="mt-2 inline-flex w-fit items-center rounded-full border border-border-strong bg-card px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
             {article.category}
           </span>
           <h1 className="text-balance mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">

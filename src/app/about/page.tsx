@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { UserRound, Target, HeartHandshake, Eye } from "lucide-react";
 import Container from "@/components/ui/container";
+import Breadcrumb from "@/components/ui/breadcrumb";
+import BreadcrumbJsonLd from "@/components/seo/breadcrumb-jsonld";
 import SectionHeading from "@/components/ui/section-heading";
 import Differentiators from "@/components/sections/differentiators";
 import StatsBar from "@/components/sections/stats-bar";
@@ -61,8 +63,10 @@ const TEAM = [
 export default function AboutPage() {
   return (
     <>
+      <BreadcrumbJsonLd items={[{ label: "About", href: "/about" }]} />
       <section className="bg-grid bg-glow border-b border-border py-20 sm:py-24">
         <Container>
+          <Breadcrumb items={[{ label: "About" }]} className="mb-8" />
           <div className="mx-auto max-w-3xl text-center">
             <span className="inline-flex items-center rounded-full border border-border-strong bg-card px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
               About Crossguard Cyber

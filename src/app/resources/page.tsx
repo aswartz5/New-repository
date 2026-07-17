@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Container from "@/components/ui/container";
+import Breadcrumb from "@/components/ui/breadcrumb";
+import BreadcrumbJsonLd from "@/components/seo/breadcrumb-jsonld";
 import ArticleCard from "@/components/sections/article-card";
 import FeaturedArticleCard from "@/components/sections/featured-article-card";
 import CTASection from "@/components/sections/cta-section";
@@ -18,8 +20,10 @@ export default function ResourcesPage() {
 
   return (
     <>
+      <BreadcrumbJsonLd items={[{ label: "Resources", href: "/resources" }]} />
       <section className="bg-grid bg-glow border-b border-border py-20 sm:py-24">
         <Container>
+          <Breadcrumb items={[{ label: "Resources" }]} className="mb-8" />
           <div className="mx-auto max-w-3xl text-center">
             <span className="inline-flex items-center rounded-full border border-border-strong bg-card px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
               Resources

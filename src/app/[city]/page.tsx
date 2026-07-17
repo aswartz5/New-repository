@@ -17,6 +17,8 @@ import SectionHeading from "@/components/ui/section-heading";
 import CTASection from "@/components/sections/cta-section";
 import FAQAccordion from "@/components/sections/faq-accordion";
 import FaqJsonLd from "@/components/seo/faq-jsonld";
+import Breadcrumb from "@/components/ui/breadcrumb";
+import BreadcrumbJsonLd from "@/components/seo/breadcrumb-jsonld";
 import { getCityBySlug, CITY_SLUGS } from "@/lib/cities";
 import { BUSINESS, SITE_URL, SITE_NAME } from "@/lib/site";
 
@@ -125,11 +127,18 @@ export default async function CityPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
       />
       <FaqJsonLd faqs={data.faqs} />
+      <BreadcrumbJsonLd
+        items={[{ label: `IT Services ${data.city}, ${data.stateAbbr}`, href: `/${data.slug}` }]}
+      />
 
       {/* Hero */}
       <section className="bg-glow relative overflow-hidden border-b border-border">
         <Container className="relative py-20 sm:py-28">
           <div className="max-w-3xl">
+            <Breadcrumb
+              items={[{ label: `IT Services ${data.city}, ${data.stateAbbr}` }]}
+              className="mb-6"
+            />
             <span className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-card px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
               <MapPin className="h-3 w-3" aria-hidden="true" />
               Serving {data.city}, {data.stateAbbr}

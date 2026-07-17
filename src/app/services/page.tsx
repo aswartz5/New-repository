@@ -3,6 +3,8 @@ import { ClipboardCheck, PhoneCall, CalendarCheck2 } from "lucide-react";
 import Container from "@/components/ui/container";
 import Button from "@/components/ui/button";
 import SectionHeading from "@/components/ui/section-heading";
+import Breadcrumb from "@/components/ui/breadcrumb";
+import BreadcrumbJsonLd from "@/components/seo/breadcrumb-jsonld";
 import PricingTiers from "@/components/sections/pricing-tiers";
 import ServicesZigzag from "@/components/sections/services-zigzag";
 import OnboardingTimeline from "@/components/sections/onboarding-timeline";
@@ -20,6 +22,7 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
+      <BreadcrumbJsonLd items={[{ label: "Services", href: "/services" }]} />
       <PricingJsonLd />
       <HowToJsonLd
         name="Crossguard Cyber onboarding process"
@@ -29,6 +32,7 @@ export default function ServicesPage() {
 
       <section className="bg-grid bg-glow border-b border-border py-20 sm:py-24">
         <Container>
+          <Breadcrumb items={[{ label: "Services" }]} className="mb-8" />
           <div className="mx-auto max-w-3xl text-center">
             <span className="inline-flex items-center rounded-full border border-border-strong bg-card px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
               Services

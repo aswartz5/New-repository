@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { ShieldCheck, ScanSearch, FileCheck2, PhoneCall } from "lucide-react";
 import Container from "@/components/ui/container";
+import Breadcrumb from "@/components/ui/breadcrumb";
+import BreadcrumbJsonLd from "@/components/seo/breadcrumb-jsonld";
 import SectionHeading from "@/components/ui/section-heading";
 import TrustBadges from "@/components/sections/trust-badges";
 import QuizEngine from "@/components/assessment/quiz-engine";
@@ -48,6 +50,7 @@ const CHECKLIST = [
 export default function AssessmentPage() {
   return (
     <>
+      <BreadcrumbJsonLd items={[{ label: "Free IT Assessment", href: "/assessment" }]} />
       <HowToJsonLd
         name="How the Crossguard Cyber free IT risk assessment works"
         description="Three steps to a clearer picture of your business's IT and security risk."
@@ -55,6 +58,7 @@ export default function AssessmentPage() {
       />
       <section className="bg-grid bg-glow border-b border-border py-20 sm:py-24">
         <Container>
+          <Breadcrumb items={[{ label: "Free IT Assessment" }]} className="mb-8" />
           <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2">
             <div>
               <span className="inline-flex items-center rounded-full border border-border-strong bg-card px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
