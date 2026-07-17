@@ -43,9 +43,11 @@ const TEAM = [
   {
     slug: "alec-swartz",
     name: "Alec Swartz",
-    role: "CEO, Founding Partner",
+    role: "Founder & Chief Executive Officer",
     bio: [
-      "Alec brings years of strategic leadership and business acumen to Crossguard Cyber. With a deep understanding of the operational challenges small and mid-sized businesses face, he ensures that our technology solutions align perfectly with our clients' growth objectives. Alec is passionate about building lasting partnerships and delivering transparent, value-driven IT services to the Hampton Roads community.",
+      "Alec Swartz is the Founder and Chief Executive Officer of Crossguard Cyber, where he leads the company's mission to bring enterprise-grade cybersecurity to the small and mid-sized businesses that power local industry. He built Crossguard around a straightforward belief: \"The organizations that keep our communities running deserve the same caliber of protection as the largest enterprises, delivered in a way that actually fits how they operate.\"",
+      "Across the industry, Alec has seen the same pattern put local companies at risk — outdated defenses, unmonitored systems, and a false sense of security that leaves them exposed to threats they never see coming. Attackers no longer reserve their most serious tactics for large corporations, small and mid-sized businesses have become primary targets precisely because they're assumed to be unprotected. Crossguard exists to close that gap, giving local business an industry a partner that takes those threats as seriously as they deserve.",
+      "That commitment is grounded in real technical expertise. As a GIAC Certified Forensic Analyst (GCFA) and an Offensive Security Certified Professional (OSCP), Alec understands both how attackers operate and how to stop them. He holds Crossguard Cyber to that same standard. Under his leadership, the company's Guard, Fortify, and Command service tiers pair genuine security expertise with the transparency and long-term partnership that local businesses can build on.",
     ],
   },
   {
